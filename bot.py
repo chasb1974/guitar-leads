@@ -159,6 +159,10 @@ def why_not(title, body, link="", feed="subs", age=None):
         return "никто не ищет"
     if feed == "subs2" and not ASK_RE.search(tl + " " + body.lower()[:300]):
         return "никто не ищет (слово «ищу» только в тексте песни)"
+    # Архив Reddit отдаёт пост целиком: в длинных рассуждениях «need» и «guitarist» встречаются случайно.
+    # Просьба должна быть в заголовке или в начале поста.
+    if feed == "subs" and len(body) > 700 and not ASK_RE.search(tl + " " + body.lower()[:700]):
+        return "никто не ищет (длинное рассуждение)"
     if not seek:
         return "ищут не гитариста"
     if LIVE_RE.search(tl):
@@ -304,17 +308,107 @@ def clean(html):
     txt = re.sub(r"<[^>]+>", " ", html or "")
     return re.sub(r"\s+", " ", html_mod.unescape(txt)).strip()
 
-def ru(text):
-    """Перевод на русский через бесплатный Google Translate; при сбое возвращает пусто."""
-    try:
-        text = text[:1500]
+def _tr_google(text, host):
+    if host == "gtx":
         url = ("https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=ru&dt=t&q="
                + urllib.parse.quote(text))
-        r = json.loads(urllib.request.urlopen(url, timeout=20).read().decode("utf-8"))
+        r = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20).read().decode("utf-8"))
         return "".join(p[0] for p in r[0] if p[0]).strip()
-    except Exception as e:
-        print("Ошибка перевода", e)
+    url = ("https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=ru&q="
+           + urllib.parse.quote(text))
+    r = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20).read().decode("utf-8"))
+    if isinstance(r, list):
+        r = r[0]
+    if isinstance(r, list):
+        r = r[0]
+    return str(r).strip()
+
+def _tr_mymemory(text):
+    src = "uk" if re.search("[іїєґ]", text.lower()) else "en"
+    parts, out = [], []
+    for para in re.split(r"(?<=[.!?\n])\s+", text):
+        if parts and len(parts[-1]) + len(para) < 450:
+            parts[-1] += " " + para
+        else:
+            parts.append(para[:450])
+    for chunk in parts[:6]:
+        url = "https://api.mymemory.translated.net/get?" + urllib.parse.urlencode({"q": chunk, "langpair": src + "|ru"})
+        r = json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20).read().decode("utf-8"))
+        t = (r.get("responseData") or {}).get("translatedText") or ""
+        if r.get("responseStatus") not in (200, "200") or not t:
+            raise RuntimeError("MyMemory: %s" % r.get("responseDetails"))
+        out.append(html_mod.unescape(t))
+    return " ".join(out).strip()
+
+def is_russian(text):
+    """Текст по-русски, если кириллицы больше латиницы и нет украинских букв.
+    (Строка бота «бюджет … · откликов уже: N» перед английским описанием не должна мешать переводу.)"""
+    t = (text or "").lower()
+    if re.search("[іїєґ]", t):
+        return False
+    return len(re.findall("[а-яё]", t)) > len(re.findall("[a-z]", t))
+
+def ru(text):
+    """Перевод на русский. Google иногда отвечает серверам GitHub «слишком много запросов» (429),
+    поэтому пробуем несколько раз и через запасные переводчики. При полной неудаче возвращает None."""
+    text = (text or "")[:1500]
+    if not text.strip():
         return ""
+    tries = [("clients5", 0), ("gtx", 0), ("mymemory", 0), ("clients5", 10), ("gtx", 20), ("mymemory", 10)]
+    for how, pause in tries:
+        if pause:
+            time.sleep(pause)
+        try:
+            t = _tr_mymemory(text) if how == "mymemory" else _tr_google(text, how)
+            if t:
+                time.sleep(2)
+                return t
+        except Exception as e:
+            print("Ошибка перевода", how, e)
+    return None
+
+# Сообщения, которые не удалось перевести, не уходят без перевода: ждут следующего запуска
+PENDING_FILE = "pending.json"
+
+def load_pending():
+    try:
+        return json.load(open(PENDING_FILE, encoding="utf-8"))
+    except Exception:
+        return []
+
+def save_pending(items):
+    if DRY_RUN:
+        return
+    json.dump(items, open(PENDING_FILE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+def send_tr(msg, src, link=""):
+    """Отправить сообщение с русским переводом src. Если перевод не получился — отложить.
+    Возвращает перевод ("" — перевод не нужен или отложено)."""
+    tr = ru(src)
+    if tr is None:
+        print("Перевод не получился, сообщение отложено до следующего запуска")
+        items = load_pending()
+        items.append({"msg": msg, "src": src, "link": link, "at": time.time()})
+        save_pending(items)
+        return ""
+    send((msg + (f"\n\n🇷🇺 ПЕРЕВОД:\n{tr}" if tr else "") + (f"\n\n{link}" if link else ""))[:4000])
+    return tr
+
+def flush_pending():
+    """Досылаем отложенные сообщения; если перевода нет больше двух суток — шлём как есть."""
+    items = load_pending()
+    if not items:
+        return
+    keep = []
+    for it in items:
+        tr = ru(it["src"])
+        if tr is None and time.time() - it.get("at", 0) < 2 * 86400:
+            keep.append(it)
+            continue
+        note = f"\n\n🇷🇺 ПЕРЕВОД:\n{tr}" if tr else "\n\n🇷🇺 Перевод не получился."
+        send((it["msg"] + note + (f"\n\n{it['link']}" if it.get("link") else ""))[:4000])
+    save_pending(keep)
+    print("Отложенные сообщения: отправлено", len(items) - len(keep), "ждут", len(keep))
 
 def send(text):
     if DRY_RUN:
@@ -763,6 +857,11 @@ def ag_check(seen, quiet):
     return out, True
 
 def main():
+    if not DRY_RUN:
+        try:
+            flush_pending()
+        except Exception as e:
+            print("Ошибка отложенных сообщений", e)
     try:
         st = json.load(open(SEEN_FILE, encoding="utf-8"))
     except Exception:
@@ -843,11 +942,8 @@ def main():
             if aquiet:
                 send("🎯 Подключил доску проектов AirGigs. Буду присылать новые заказы про гитару.")
         for title, genres, body, link, posted in ag_jobs[:10]:
-            tr = ru(f"{title}\n\n{body}")
             msg = f"🎯 AirGigs: {title}" + (f"\nОпубликовано: {posted}" if posted else "") + (f"\nЖанры: {genres}" if genres else "") + f"\n\n{body}"
-            if tr:
-                msg += f"\n\n🇷🇺 ПЕРЕВОД:\n{tr}"
-            send(f"{msg}\n\n{link}"[:4000])
+            tr = send_tr(msg, f"{title}\n\n{body}", link)
             leads.append({"src": "AirGigs", "title": title, "body": body[:500], "tr": tr, "link": link, "at": nowz})
     except StopIteration:
         print("Доска AirGigs выключена (AIRGIGS_BOARD = False)")
@@ -871,8 +967,10 @@ def main():
             send("⚠️ Не получается проверить почту Gmail. Напиши Claude.")
             st["mail_err_day"] = time.strftime("%Y-%m-%d")
     for site, subj, txt in mails[:10]:
-        tr = ru(f"{subj}\n\n{txt}")
-        send((f"📩 {site}: {subj}\n\n{txt}" + (f"\n\n🇷🇺 ПЕРЕВОД:\n{tr}" if tr else ""))[:4000])
+        if is_russian(subj + " " + txt):
+            send(f"📩 {site}: {subj}\n\n{txt}"[:4000])
+        else:
+            send_tr(f"📩 {site}: {subj}\n\n{txt}", f"{subj}\n\n{txt}")
 
     if first and not DRY_RUN:
         send(f"✅ Бот запущен. Слежу за {ok} лентами. Новые посты буду присылать сюда.")
@@ -880,14 +978,13 @@ def main():
         if DRY_RUN:
             print("Найдено всего:", len(found), "(в Telegram ушли бы первые 15)")
         for name, title, body, link in found[:15]:
-            tt = (title + body).lower()
-            # русский текст не переводим; английский и украинский (Freelancehunt) — переводим
-            tr = "" if re.search("[а-яё]", tt) and not re.search("[іїєґ]", tt) else ru(f"{title}\n\n{body}")
             icon = "💼" if name.startswith(("Kwork", "Freelancer", "Freelancehunt", "JamHub")) else "🎸"
             msg = f"{icon} {name}\n{title}\n\n{body}".replace("\n\n\n", "\n\n")
-            if tr:
-                msg += f"\n\n🇷🇺 ПЕРЕВОД:\n{tr}"
-            send(f"{msg}\n\n{link}"[:4000])
+            if is_russian(title + " " + body):
+                tr = ""
+                send(f"{msg}\n\n{link}"[:4000])
+            else:
+                tr = send_tr(msg, f"{title}\n\n{body}", link)
             leads.append({"src": name, "title": title, "body": body, "tr": tr, "link": link, "at": nowz})
         for name, title, body, link in found[15:40]:
             leads.append({"src": name, "title": title, "body": body, "tr": "", "link": link, "at": nowz})
@@ -1062,9 +1159,7 @@ def watch_activity():
         if r["id"] in shown:
             continue
         shown.add(r["id"])
-        tr = ru(r["text"])
-        send((f"💬 {kind}\n{r['in_post'] or r['title']}\nu/{r['author']}: {r['text']}"
-              + (f"\n\n🇷🇺 ПЕРЕВОД:\n{tr}" if tr else "") + f"\n\n{r['link']}")[:4000])
+        send_tr(f"💬 {kind}\n{r['in_post'] or r['title']}\nu/{r['author']}: {r['text']}", r["text"], r["link"])
     print("Активность: новых ответов", len(new_msgs))
 
 main()
