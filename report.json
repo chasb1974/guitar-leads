@@ -1,5 +1,329 @@
 [
  {
+  "id": "t3_1yjkk08",
+  "src": "Reddit r/SunoAI",
+  "title": "New Suno model?",
+  "text": "Hey guys, I'm new to this thread but I seen many good things (and plenty of not good.) I have been using Suno since v3.5. I'm a professional musician but I HATE mixing, mastering, all that and I think Suno can be quite good at it. My main workflow is to record some music using a DAW and great samples (I mostly make groove and alt metal, electronic music and some orchestral.) I think that after v6 ",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1yjkk08/new_suno_model/",
+  "ok": false,
+  "why": "мусор: i'm a professional"
+ },
+ {
+  "id": "t3_1yjikqs",
+  "src": "Reddit r/SunoAI",
+  "title": "[Electronic / Flamenco] ZAHARAVEYA | ElectroFlamenco from Zahara de la Sierra",
+  "text": "ZAHARAVEYA 🎸💜 From Zahara de la Sierra to the universe. An original ElectroFlamenco journey where Spanish flamenco guitar meets powerful electronic synths, cosmic atmospheres and hypnotic rhythms. The light of Zahara, the spirit of Triana and a guitar dreaming of the stars. Created with Suno AI. What do you think of this fusion?",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1yjikqs/electronic_flamenco_zaharaveya_electroflamenco/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yjiemb",
+  "src": "Reddit r/SunoAI",
+  "title": "ZAHARAVEYA | ElectroFlamenco from Zahara de la Sierra 🎸💜",
+  "text": "ZAHARAVEYA 🎸💜 From Zahara de la Sierra to the universe. An original ElectroFlamenco journey where Spanish flamenco guitar meets powerful electronic synths, cosmic atmospheres and hypnotic rhythms. The light of Zahara, the spirit of Triana and a guitar dreaming of the stars. Created with Suno AI. What do you think of this fusion?",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1yjiemb/zaharaveya_electroflamenco_from_zahara_de_la/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yjgkgb",
+  "src": "Reddit r/SunoAI",
+  "title": "People need to remember that Many musical Aides have been considered \"cheating\" long before suno.",
+  "text": "I thought this was a pertinent discussion to have to remind people that new techniques and ways of making music have always caused controversy over the years. Throughout music history, new instruments and recording technologies have repeatedly caused controversy because musicians felt they were cheating, replacing real musicians, or making music too easy to produce THE ELECTRIC GUITAR Some traditi",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1yjgkgb/people_need_to_remember_that_many_musical_aides/",
+  "ok": false,
+  "why": "ищут не гитариста"
+ },
+ {
+  "id": "t3_1yjck2b",
+  "src": "Reddit r/SunoAI",
+  "title": "Where the \"shk shk\" in Suno v6 actually comes from",
+  "text": "For months I've been bothered by a restless \"shk shk\" in my Suno songs – a ticking, rattling feel between the vocal and the instruments. I see a lot of people talking about \"v6 artifacts\", but I couldn't find anyone saying where the sound actually sits. I've often put \"shaker\" in Exclude Styles. It doesn't help. So I split one of my songs into stems in Suno Studio and listened to every track on it",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1yjck2b/where_the_shk_shk_in_suno_v6_actually_comes_from/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yjalv4",
+  "src": "Reddit r/SunoAI",
+  "title": "[Spanish Guitar Soul Ballad] Lord, I Just Want You by Gilead Rain (human-written lyrics, AI-assisted music)",
+  "text": "A heartfelt prayer of longing for the Lord, from our quiet Spanish-guitar side. Full song: [https://youtu.be/YYblxWzQByg](https://youtu.be/YYblxWzQByg) Lyrics written by a human. Music made with AI tools.",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1yjalv4/spanish_guitar_soul_ballad_lord_i_just_want_you/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yj6enm",
+  "src": "Reddit r/SunoAI",
+  "title": "Is it still possible to create single-instrument tracks in studio and unlimited downloads in studio?",
+  "text": "Hi, about a year ago, I've used Suno studio to add some guitar solos to my own productions (not suno). But over the course of time, studio kept producing complete new instrumental renditions of my track, not isolated guitar solos and/or always the very similar results (same melodies, same sounds). Prompting \"lead guitar only, no other instruments\" etc. wasn't successful and when Studio changed its",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1yj6enm/is_it_still_possible_to_create_singleinstrument/",
+  "ok": false,
+  "why": "вопрос / обсуждение"
+ },
+ {
+  "id": "t3_1yhd6pq",
+  "src": "Reddit r/udiomusic",
+  "title": "How do you turn a vocal track into something completely instrumental?",
+  "text": "How do you create an instrumental remix from a song with vocals? More like replacing the vocal melody with a guitar, piano or synth so the song still feels complete",
+  "link": "https://www.reddit.com/r/udiomusic/comments/1yhd6pq/how_do_you_turn_a_vocal_track_into_something/",
+  "ok": false,
+  "why": "вопрос / обсуждение"
+ },
+ {
+  "id": "t3_1yjiink",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "Эффект гитарной струны в chameleon",
+  "text": "Здравствуйте, коллеги. Я только начинаю работу со звуком , использую reaper. Там в начале есть синт-бас, но филика звука как у гитарной струны, а не как у синтезатора. Хз, помогите пж, как добиться такого эффекта. У меня пресет в tal- noisemaker, и еще.. Как вы разбираете треки ? Эквалайзером вытаскиваете нужные частоты? Работая ли тема чтобы прослушать мелодию баса поднять его на октаву?",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yjiink/эффект_гитарной_струны_в_chameleon/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yjgrm6",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "Most simple arrangement tricks that exists ?",
+  "text": "I am struggling with Arranging Music Tracks. **I am searching for a beginner’s technique, whereby to get started with SIMPLY arranging; are there any such?** Examples of what I am searching for (these are not real ofc) : *1 - Let the drum and bass loop play throughout the track, only change the synth chords for the chorus* *2 - Let the drum and bass loop play throughout the track, only let a guita",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yjgrm6/most_simple_arrangement_tricks_that_exists/",
+  "ok": false,
+  "why": "вопрос / обсуждение"
+ },
+ {
+  "id": "t3_1yj2v3g",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "Can anyone do a bass demonstration of BOSS OC-5 and/or Valeton GP-50 Octaving?",
+  "text": "I'm tryna to build a bass to guitar rig but I don't want to spend money I don't know will be able to do the job 1. BOSS OC-5: bass playing a guitar riff using octave-up, especially with distortion 2. Valeton GP-50: bass converted into a convincing standalone electric guitar sound using its pitch shifting, amp modelling and effects Ideally, if you could demonstrate Dire Straits' Money for Nothing o",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yj2v3g/can_anyone_do_a_bass_demonstration_of_boss_oc5/",
+  "ok": false,
+  "why": "вопрос / обсуждение"
+ },
+ {
+  "id": "t3_1yj18oi",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "Interference ruining my recordings - tips needed",
+  "text": "Hi everyone, I'm recording some music from home with a very DIY setup. I'm running my guitar and bass through a Scarlett solo Gen 3, which simultaneously goes out to my two monitors via TS --> XLR cables and my laptop via USB-C. I'm trying different approaches when it comes to effects - I have a pedalboard that's got some essentials on it but most of my effects are VSTs. I'm having an issue where ",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yj18oi/interference_ruining_my_recordings_tips_needed/",
+  "ok": false,
+  "why": "ищут не гитариста"
+ },
+ {
+  "id": "t3_1yibxxe",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "Learning to play an instrument vs learning to write music",
+  "text": "Something I've noticed when playing guitar is that I can spend ages messing around and not come up with anything particularly good, then randomly play something I actually like and spend the rest of my time trying to build on it. It happens a lot when I record stuff too. I'll have a few seconds of something decent buried in 20 minutes of playing crap. It makes me wonder if people who start writing",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yibxxe/learning_to_play_an_instrument_vs_learning_to/",
+  "ok": false,
+  "why": "заголовок:  vs "
+ },
+ {
+  "id": "t3_1yhluq5",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "Gear for home studio",
+  "text": "Hi.. Im Singer songwriter and this will be my first Universal Audio stuff. I play indie folk, mainly acoustic guitar and voice, and i want récord my own records at home. I need help for choose between Apollo Solo or the new Volt 2 Max. I use Mac. I am looking to achieve a \"ready-to-use\" “cooked” sound while recording—so I don’t have to tweak it later in Logic Pro. Also, I’m choosing between these ",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yhluq5/gear_for_home_studio/",
+  "ok": false,
+  "why": "ищут не гитариста"
+ },
+ {
+  "id": "t3_1yglg0l",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "Raspberry PI as Ipod for Backing Tracks",
+  "text": "Has anyone ever used a Raspberry Pi for playing backing tracks at a live show? If so what were the pros and cons of it? My old band used to play guitars and sing over an Ipod, but those things have just become so buggy and unreliable, anything that can play WAV files with a screen to scroll through will do the job, so maybe Raspberry PI is the way to go?",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yglg0l/raspberry_pi_as_ipod_for_backing_tracks/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yjlp13",
+  "src": "Reddit r/musicians",
+  "title": "How to write solos?",
+  "text": "I’ve been writing some songs that need solos but every time I try to write one in the key of it. It just kinda sounds dumb. I would want to write an interesting solo like Santerias solo or others but it’s just hard. I know basic theory on guitar. A little help?",
+  "link": "https://www.reddit.com/r/musicians/comments/1yjlp13/how_to_write_solos/",
+  "ok": false,
+  "why": "заголовок: how to "
+ },
+ {
+  "id": "t3_1yjcn64",
+  "src": "Reddit r/musicians",
+  "title": "Anyone want to put guitar on a slow lo-fi beat? 85 BPM, F minor",
+  "text": "I've got this lo-fi hip hop thing going with drums, bass and piano and it's kind of begging for a guitar. Clean jazzy chords, a little lead line, whatever you hear on it really. Link's in the comments. If you're on a computer you can record straight over it on that page, or just play it at home and send me a wav, either works.",
+  "link": "https://www.reddit.com/r/musicians/comments/1yjcn64/anyone_want_to_put_guitar_on_a_slow_lofi_beat_85/",
+  "ok": false,
+  "why": "ищут не гитариста"
+ },
+ {
+  "id": "t3_1yj80a2",
+  "src": "Reddit r/musicians",
+  "title": "Please Help Me Find the Chords",
+  "text": "Hello, I used to make a lot of songs back when I was 13–18 but after finishing school and getting a job, I didnt have time for it anymore. I’d like to get back into it but it’s difficult to make something from scratch after all this time, so I decided to try re-doing one of my older songs. The issue is, I can’t remember what guitar chords I used and I tried figuring it out by ear but I still can’t",
+  "link": "https://www.reddit.com/r/musicians/comments/1yj80a2/please_help_me_find_the_chords/",
+  "ok": false,
+  "why": "ищут не гитариста"
+ },
+ {
+  "id": "t3_1yj2u3s",
+  "src": "Reddit r/musicians",
+  "title": "Can anyone do a bass demonstration of BOSS OC-5 and/or Valeton GP-50 Octaving?",
+  "text": "I'm tryna to build a bass to guitar rig but I don't want to spend money I don't know will be able to do the job 1. BOSS OC-5: bass playing a guitar riff using octave-up, especially with distortion 2. Valeton GP-50: bass converted into a convincing standalone electric guitar sound using its pitch shifting, amp modelling and effects Ideally, if you could demonstrate Dire Straits' Money for Nothing o",
+  "link": "https://www.reddit.com/r/musicians/comments/1yj2u3s/can_anyone_do_a_bass_demonstration_of_boss_oc5/",
+  "ok": false,
+  "why": "вопрос / обсуждение"
+ },
+ {
+  "id": "t3_1yitfru",
+  "src": "Reddit r/musicians",
+  "title": "Your personal opinion.",
+  "text": "This might be a weird post but I would like to list some questions related to music that I rather do in one post rather then post many. In your personal opinion : 1. What is the easiest to hardest thing that a Musician could learn? Stuff like singing, Guitar, Drum, Bass, Piano, Midi, Daw, Music Theory, etc if you want to put something else.? 2. What is a everyday problem that every musician faces ",
+  "link": "https://www.reddit.com/r/musicians/comments/1yitfru/your_personal_opinion/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yiqkub",
+  "src": "Reddit r/musicians",
+  "title": "Where do I start?",
+  "text": "I have been playing piano for years for myself, usually just messing around and playing off the vibes so to speak. Same with Guitar. I get riffs going and almost make a song out of it, but I don't know how to read or write sheet music and I'm not sure how to go from riffs to an actual song. I guess the question is what's the process you've done? How have you put things together? I'm also curious i",
+  "link": "https://www.reddit.com/r/musicians/comments/1yiqkub/where_do_i_start/",
+  "ok": false,
+  "why": "вопрос / обсуждение"
+ },
+ {
+  "id": "t3_1yim0la",
+  "src": "Reddit r/musicians",
+  "title": "Equipment for complete beginner (at gigging)",
+  "text": "I’ve spent the last 12 or so months building up to being able to gig professionally as a solo acoustic singer/guitarist. I am now very close to being in a position to start putting myself out there, minus the fact that I don’t have any of the required equipment. Other than a reliable guitar, and everything needed to play it. My question is: what will I need? A PA, obviously, but more specifically ",
+  "link": "https://www.reddit.com/r/musicians/comments/1yim0la/equipment_for_complete_beginner_at_gigging/",
+  "ok": false,
+  "why": "группа / концерт"
+ },
+ {
+  "id": "t3_1yij1oi",
+  "src": "Reddit r/musicians",
+  "title": "Why Are Musicians Such Flakes?",
+  "text": "Been playing guitar for most of my life. I’ve met many fellow guitarists/musicians in my local area that shared an interest in jamming or playing together. I’ll have great conversations with people about similar music interests and we’ll both agree to jam sometime. Literally every time to this point, they go full ghost and I don’t hear from them. Obviously, people are free to do what they wish but",
+  "link": "https://www.reddit.com/r/musicians/comments/1yij1oi/why_are_musicians_such_flakes/",
+  "ok": false,
+  "why": "вопрос / обсуждение"
+ },
+ {
+  "id": "t3_1yihzbj",
+  "src": "Reddit r/musicians",
+  "title": "I have some questions as a future studio musician",
+  "text": "So I’ve decided that music is what I wanna do with my life. I spend all of my time practicing/playing my instrument, (guitar), and still feel like I need to play more. I’ve decided I wanna go the studio musician route, but I have some questions. 1: How exactly do I prepare? I’ve gotten some advice, which was basically “Dress nicely, don’t be creepy, and don’t stink of weed/beer”. I’ve got that par",
+  "link": "https://www.reddit.com/r/musicians/comments/1yihzbj/i_have_some_questions_as_a_future_studio_musician/",
+  "ok": false,
+  "why": "ищут не гитариста"
+ },
+ {
+  "id": "t3_1yi561y",
+  "src": "Reddit r/musicians",
+  "title": "I don't know if stacking loops count but I just started 'making' music, its fun and I love it :)",
+  "text": "Hi, highschooler here, idk if stacking loops and editing it in garage band counts as making music but it sounds good and I've been listening to it the entire day because I like it sm and I wanted to share my experience . I don't have any background in playing instruments except two years in violin which I didn't really like. I got an electric guitar few months ago, I didn't use it regularly but I ",
+  "link": "https://www.reddit.com/r/musicians/comments/1yi561y/i_dont_know_if_stacking_loops_count_but_i_just/",
+  "ok": false,
+  "why": "мусор: wanted to share"
+ },
+ {
+  "id": "t3_1yi48hg",
+  "src": "Reddit r/musicians",
+  "title": "Los Angeles guitarist seeking drummer, bassist, and vocalist for a noise rock band. Influences: The Jesus Lizard, Shellac, Big Black.",
+  "text": "41-year-old guitarist in Los Angeles looking for a bassist, drummer, and vocalist to form a serious original noise rock band together. Ideally looking for people roughly in their 30s-40s. Main influences: The Jesus Lizard, Shellac, Big Black, and Tomahawk. Looking for people who genuinely connect with this kind of music and want to develop an original sound together. This would be a collaborative ",
+  "link": "https://www.reddit.com/r/musicians/comments/1yi48hg/los_angeles_guitarist_seeking_drummer_bassist_and/",
+  "ok": false,
+  "why": "коллаборация без оплаты"
+ },
+ {
+  "id": "t3_1yi1279",
+  "src": "Reddit r/musicians",
+  "title": "Young Musician Looking For Advice",
+  "text": "I am a highschool musician currently, my primary instrument is french horn, I also play trumpet, mello, guitar, and I have high aspirations to start piano. Music is my passion, I have always known it but recently been going deeper and deeper into the world of music, What I am wondering is if a classically trained musician is likely to make a plausible living through performance. My dream in life i",
+  "link": "https://www.reddit.com/r/musicians/comments/1yi1279/young_musician_looking_for_advice/",
+  "ok": false,
+  "why": "ищут не гитариста"
+ },
+ {
+  "id": "t3_1yhg3h7",
+  "src": "Reddit r/musicians",
+  "title": "Dating as a musician.",
+  "text": "I'm 43 (f) and toured a lot in my 20s...for not a whole lot of money--just the love of the game 😆 I had a couple serious relationships, but not serious enough bands where I was torn between the two. After a tragedy in 2018, I took several years off yet played nearly every day at home, wrote hundreds of songs--most of which were practice for the few good ones I somehow got out 😆--and now I'm ready ",
+  "link": "https://www.reddit.com/r/musicians/comments/1yhg3h7/dating_as_a_musician/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yhdjaz",
+  "src": "Reddit r/musicians",
+  "title": "Stage plot advice",
+  "text": "Hi all, I'm wondering if anyone has an idea of what the most efficient setup for my band is, as sometimes depending on the venue there is limited space that makes it pretty restrictive. There are 4 of us. For reference: A: Vox, Keys B: Guitar, keys, vox C: Bass, vox D: Drums, vox The guitarist plays keys on few songs, and I (the vocalist) plays keys on a few songs",
+  "link": "https://www.reddit.com/r/musicians/comments/1yhdjaz/stage_plot_advice/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yh8vmu",
+  "src": "Reddit r/musicians",
+  "title": "Guitar Center trying to sell floor models as new",
+  "text": "I ordered a brand new guitar off of their website the other day, which showed as fully in stock and ready to ship. And it still shows as in-stock right now. But I just got an email from a specific guitar center store telling me that they don't have the guitar in stock and don't know if they ever will, but they are willing to send me their floor model instead. For the same price as the brand new on",
+  "link": "https://www.reddit.com/r/musicians/comments/1yh8vmu/guitar_center_trying_to_sell_floor_models_as_new/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yh7tv7",
+  "src": "Reddit r/musicians",
+  "title": "Finishing a bad song",
+  "text": "Dude so I have the most trouble writing music ever, I just can’t do it I hate everything I write I haven’t been able to finish a song because I end up hating it. I hear everyone say just write a ton of bad songs and then eventually the good ones come. But I can’t build my songwriting muscle memory because, I just give up halfway through a song and get frustrated at it and I just want to write musi",
+  "link": "https://www.reddit.com/r/musicians/comments/1yh7tv7/finishing_a_bad_song/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yjgszz",
+  "src": "Reddit r/singersongwriter",
+  "title": "My music should you want to listen to it",
+  "text": "my singing might be off but I love to play the guitar! I hope you don’t mind",
+  "link": "https://www.reddit.com/r/SingerSongwriter/comments/1yjgszz/my_music_should_you_want_to_listen_to_it/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yj7eqt",
+  "src": "Reddit r/singersongwriter",
+  "title": "rockstar",
+  "text": "When an angels on your side how DON’T YOU FALL IN LOVE??? Pull up a chair and make a friend “I’m, Ms ‘said I’d never love again’ “ Tune up the guitars, warm the kettle Rock me til we feel better My heads got Bumper to bumper congestion Locked down in a Traffic jam of recollection colliding into pools of blue truth nose bomb diving Hate Uprising obscure realization Resurfacing again My trust is Wea",
+  "link": "https://www.reddit.com/r/SingerSongwriter/comments/1yj7eqt/rockstar/",
+  "ok": false,
+  "why": "никто не ищет (слово «ищу» только в тексте песни)"
+ },
+ {
+  "id": "t3_1yjgrcs",
+  "src": "Reddit r/musicproduction",
+  "title": "Most simple arrangement tricks that exists ?",
+  "text": "I am struggling with Arranging Music Tracks. **I am searching for a beginner’s technique, whereby to get started with SIMPLY arranging; are there any such?** Examples of what I am searching for (these are not real ofc) : *1 - Let the drum and bass loop play throughout the track, only change the synth chords for the chorus* *2 - Let the drum and bass loop play throughout the track, only let a guita",
+  "link": "https://www.reddit.com/r/musicproduction/comments/1yjgrcs/most_simple_arrangement_tricks_that_exists/",
+  "ok": false,
+  "why": "вопрос / обсуждение"
+ },
+ {
+  "id": "t3_1yjeidw",
+  "src": "Reddit r/musicproduction",
+  "title": "Can't seem to crack it",
+  "text": "I'm recording acoustic guitar and because I live in an apartment, I'm recording DI in Logic. I've tried various rooms around the apartment to mic, but get a ton of noise, so I'm going DI. I'm trying different EQ settings, compressors, running through an amp sim, etc. but it's still sounding very tinny and not warm, and there is significant pick and finger noise. Just seeing if anyone had thoughts ",
+  "link": "https://www.reddit.com/r/musicproduction/comments/1yjeidw/cant_seem_to_crack_it/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yj8ial",
+  "src": "Reddit r/musicproduction",
+  "title": "UA Volt 4 gen 2 line outs way too hot?",
+  "text": "I just got a UA Volt 4 gen 2, so I can run my monitors + guitar amp effects return + PA speaker all without re-plugging anything. My Volt 2 worked great for this, running the PA and guitar both in mono from the monitor outs. With the Volt 4, I'm using the Line outs, and the output level is WAY too hot for them. It's so hot that I can hear the signal clearly from the guitar amp with the level turne",
+  "link": "https://www.reddit.com/r/musicproduction/comments/1yj8ial/ua_volt_4_gen_2_line_outs_way_too_hot/",
+  "ok": false,
+  "why": "вопрос / обсуждение"
+ },
+ {
   "id": "t3_1xy8n15",
   "src": "Reddit",
   "title": "[British Heavy Metal] Before Suno vs After Suno.",
@@ -2374,329 +2698,5 @@
   "link": "https://www.reddit.com/r/GothicMetal/comments/1swx4ou/sou_tecladista_de_metal_extremo_e_procuro/",
   "ok": false,
   "why": "старый: 197 дн."
- },
- {
-  "id": "t3_1sk8d6a",
-  "src": "поиск Reddit (языки)",
-  "title": "Busco guitarrista solo pra banda de garage/grunge em Joinville-SC",
-  "text": "Somos uma banda autoral, temos um baixista (eu, 24M), baterista/compositor (27M) e vocalista/guitarrista base/compositor (39M), nossas influências são Nirvana, Guns, Ramones, ensaiamos todo final de semana, temos 7 músicas prontas e vamos lançar o nosso primeiro álbum até o final do ano. Nas músicas já criadas, vc tem liberdade pra criar os próprios solos, trabalhar a parte da segunda guitarra (ac",
-  "link": "https://www.reddit.com/r/rockbrasil/comments/1sk8d6a/busco_guitarrista_solo_pra_banda_de_garagegrunge/",
-  "ok": false,
-  "why": "старый: 210 дн."
- },
- {
-  "id": "t3_1sftvxa",
-  "src": "поиск Reddit (языки)",
-  "title": "Gitarrist gesucht für Hochzeit",
-  "text": "Vielleicht habe ich hier Glück - wir suchen einen Gitarristen für unsere Hochzeit. Mehr Infos oben im thread. 🥹 submitted by /u/Ann-Kathrinn to r/GitarreDE [link] [comments]",
-  "link": "https://www.reddit.com/r/GitarreDE/comments/1sftvxa/gitarrist_gesucht_für_hochzeit/",
-  "ok": false,
-  "why": "старый: 215 дн."
- },
- {
-  "id": "t3_1s7n8ez",
-  "src": "поиск Reddit (языки)",
-  "title": "Busco guitarrista para banda de Nu metal/groove metal",
-  "text": "Buenass!! Estoy en una banda de Nu Metal en Cordoba Capital y estamos recién empezando, soy guitarrista y soy el que escribe las canciones (música y letra), somos bajo, batería, 2 voces (limpia y gutural) y yo en la guitarra. Nos vendría bien un guitarrista que pueda hacer leads, que entienda sobre composición y que preferentemente haya estado en una banda o sea avanzado en la guitarra. submitted ",
-  "link": "https://www.reddit.com/r/Cordoba/comments/1s7n8ez/busco_guitarrista_para_banda_de_nu_metalgroove/",
-  "ok": false,
-  "why": "старый: 225 дн."
- },
- {
-  "id": "t3_1rx5zu7",
-  "src": "поиск Reddit (языки)",
-  "title": "Gitarrist gesucht für Hochzeit",
-  "text": "Hallo zusammen 😊 wir sind aktuell auf der Suche nach musikalischer Begleitung für unsere Hochzeit auf Schloss Dyck am 17.07.2026. Für die Trauung (Einzug ein spezieller Musikwunsch) und den anschließenden Sektempfang wünschen wir uns jemanden, der Akustikgitarre spielt und für eine schöne, entspannte Atmosphäre sorgt. Ca. 1,5-2h gesamt. Leider haben wir bisher nur Absagen für das Datum bekommen. :",
-  "link": "https://www.reddit.com/r/duesseldorf/comments/1rx5zu7/gitarrist_gesucht_für_hochzeit/",
-  "ok": false,
-  "why": "старый: 236 дн."
- },
- {
-  "id": "t3_1r6g3o1",
-  "src": "поиск Reddit (языки)",
-  "title": "Was letzte Gitarrist abhollen",
-  "text": "submitted by /u/borgqueenx to r/wasletztepreis [link] [comments]",
-  "link": "https://www.reddit.com/r/wasletztepreis/comments/1r6g3o1/was_letzte_gitarrist_abhollen/",
-  "ok": false,
-  "why": "старый: 266 дн."
- },
- {
-  "id": "t3_1r4ylok",
-  "src": "поиск Reddit (языки)",
-  "title": "Preciso de membros para formar uma banda de rock/metal em salvador",
-  "text": "Oi, to querendo formar uma banda de metal/rock aqui em salvador e quem tiver vontade responde abaixo ou me responde dm, procuro guitarrista,vocalista ou baixista kkkkk no momento não conheço ninguém, sou guitarrista submitted by /u/Nexuusz to r/Salvador [link] [comments]",
-  "link": "https://www.reddit.com/r/Salvador/comments/1r4ylok/preciso_de_membros_para_formar_uma_banda_de/",
-  "ok": false,
-  "why": "старый: 268 дн."
- },
- {
-  "id": "t3_1qroh71",
-  "src": "поиск Reddit (языки)",
-  "title": "Busco formar una banda en CDMX de Post Punk/Alternativo, necesitamos guitarrista, baterista, tecladista.",
-  "text": "Soy grupo de uno, tengo un ep ya con canciones, pero me gustaria hacer un album, pero necesito mas gente. Busco guitarrista, bajista, baterista y tecladista. Referencias: Arctic Monkeys, Fontaines DC, Interpol, Joy Division, Siouxsie And The Banshees, etc. submitted by /u/Perfect-Slide9332 to r/CDMX [link] [comments]",
-  "link": "https://www.reddit.com/r/CDMX/comments/1qroh71/busco_formar_una_banda_en_cdmx_de_post/",
-  "ok": false,
-  "why": "старый: 283 дн."
- },
- {
-  "id": "t3_1puexme",
-  "src": "поиск Reddit (языки)",
-  "title": "Procura-se",
-  "text": "Olá, estou iniciando um projeto novo de banda autoral. Estou parado a muito tempo e resolvi voltar a tocar e fazer algo novo. A proposta é rock alternativo, com som cru, direto e com peso na medida certa. Não é banda cover e não é projeto casual. Procuro guitarrista (se for vocal será um diferencial) comprometido, com vontade de criar músicas próprias e levar o projeto a sério. Preferência para qu",
-  "link": "https://www.reddit.com/r/MusicaBR/comments/1puexme/procurase/",
-  "ok": false,
-  "why": "старый: 321 дн."
- },
- {
-  "id": "t3_1puewnd",
-  "src": "поиск Reddit (языки)",
-  "title": "Procura-se",
-  "text": "Olá, estou iniciando um projeto novo de banda autoral. Estou parado a muito tempo e resolvi voltar a tocar e fazer algo novo. A proposta é rock alternativo, com som cru, direto e com peso na medida certa. Não é banda cover e não é projeto casual. Procuro guitarrista (se for vocal será um diferencial) comprometido, com vontade de criar músicas próprias e levar o projeto a sério. Preferência para qu",
-  "link": "https://www.reddit.com/r/niteroi/comments/1puewnd/procurase/",
-  "ok": false,
-  "why": "старый: 321 дн."
- },
- {
-  "id": "t3_1pcxrlu",
-  "src": "поиск Reddit (языки)",
-  "title": "Busco guitarrista para mi \"banda\"",
-  "text": "Jelou! Entre comillas banda porque hasta ahora soy solo yo! pero hago producción y tengo bastante \"cancha\" haciendo música (+5 años). Busco a alguien quien me pueda acompañar y ayudar a cumplir mi sueño de tocar en vivo. Los géneros que me gustaría tocar son: metalcore/posthardcore nu metal hyperpop/electrónica sé que naaadaa que ver un genero con el otro, pero a mi me gustaría mezclar muchas cosa",
-  "link": "https://www.reddit.com/r/BuenosAires/comments/1pcxrlu/busco_guitarrista_para_mi_banda/",
-  "ok": false,
-  "why": "старый: 342 дн."
- },
- {
-  "id": "t3_1n1s9y2",
-  "src": "поиск Reddit (языки)",
-  "title": "Procuro Guitarrista e Baixista",
-  "text": "Eu e um amigo estamos querendo montar uma banda como hobby. A ideia e tocar Rock em geral com mais foco nos anos 90 e 2000. Temos baterista e guitarrista/vocalista. A ideia é tocar por diversão 2 a 4 vezes por mês em um estudio na maia (Porto). submitted by /u/lukinsb to r/musicos_portugal [link] [comments]",
-  "link": "https://www.reddit.com/r/musicos_portugal/comments/1n1s9y2/procuro_guitarrista_e_baixista/",
-  "ok": false,
-  "why": "старый: 439 дн."
- },
- {
-  "id": "t3_1mdi39r",
-  "src": "поиск Reddit (языки)",
-  "title": "Busco integrantes para banda indie en Bs As",
-  "text": "Busco guitarrista principal, bajista, baterista y tecladista para formar una banda indie con inspiracione de Interpol, The Strokes, Arctic Monkeys y otras bandas indie, también toco otros géneros como el shogaze y garage. Busco integrantes que sean de Bs As, Argentina en Ramos mejía y alrededores submitted by /u/telequita to r/Interpol [link] [comments]",
-  "link": "https://www.reddit.com/r/Interpol/comments/1mdi39r/busco_integrantes_para_banda_indie_en_bs_as/",
-  "ok": false,
-  "why": "старый: 467 дн."
- },
- {
-  "id": "t3_1lrojzl",
-  "src": "поиск Reddit (языки)",
-  "title": "Procuro músicos para banda de rock autoral",
-  "text": "Fala, galera! Vamos fazer zuada? Procuro guitarrista, baixista e baterista para formar uma banda de rock autoral em inglês, focada ali no comecinho do Grunge e na transição do Punk Rock pro Pós-Punk. Inspirada por bandas como Mudhoney, U-Men, Nirvana, Wire, Joy Division, Siouxsie & The Banshees, entre outras. Inicialmente só como diversão, mas com o objetivo de eventualmente fazer shows e tal. Não",
-  "link": "https://www.reddit.com/r/Fortaleza/comments/1lrojzl/procuro_músicos_para_banda_de_rock_autoral/",
-  "ok": false,
-  "why": "старый: 493 дн."
- },
- {
-  "id": "t3_1loll9v",
-  "src": "поиск Reddit (языки)",
-  "title": "BUSCO GUITARRISTA Y TECLADISTA",
-  "text": "Buenas! Ahi como dice en el titulo, estoy buscando guitarrista y tecladista para que me sirvan de acompañamiento en una presentacion que voy a hacer en vivo (por primera vez) de mis canciones como cantante solista. Estoy mas que nada buscando gente que tenga facilidad en aprender la melodia de las canciones ya que a quienes esten interesad@s, les voy a mostrar mis ideas y ver si podrian acompañarm",
-  "link": "https://www.reddit.com/r/Cordoba/comments/1loll9v/busco_guitarrista_y_tecladista/",
-  "ok": false,
-  "why": "старый: 497 дн."
- },
- {
-  "id": "t3_1li9wpa",
-  "src": "поиск Reddit (языки)",
-  "title": "Albüm Çıkaracak gruba Bas Gitarist Aranıyor",
-  "text": "Merhaba öncelikle. Kısaca grubumuzdan bahsedeyim. Şuan piyasada olan genç grupların aksine bir cover grubundan çok beste grubuyuz. Bu yazın sonunda ilk single'ımızı veya EP'mizi çıkarmak hedeflerimizden biri. Tarz olarak ise yoğun olarak alternatif rock ve deneysel subgenrelarla ilgileniyoruz. Shoegaze, midwest emo, dream pop vesaire. Radiohead, slowdive, my bloody valentine gibi grupları da seviy",
-  "link": "https://www.reddit.com/r/rockmuzik/comments/1li9wpa/albüm_çıkaracak_gruba_bas_gitarist_aranıyor/",
-  "ok": false,
-  "why": "старый: 505 дн."
- },
- {
-  "id": "t3_1lgcjsj",
-  "src": "поиск Reddit (языки)",
-  "title": "Cherche guitariste pour accompagnement sur composition perso",
-  "text": "Hello la commu nantaise, Ça fait quelques semaines que je bosse sur une nouvelle compo chant/guitare et je cherche un/une deuxième guitariste (sèche/folk/electro acoustique) pour arranger mon morceau. Rien de très technique mais il faut être assez à l'aise pour jouer une guitare mélodique (simple et efficace, c'est pas du show off). Si en plus tu peux faire quelques cœurs à la voix, ça serait parf",
-  "link": "https://www.reddit.com/r/Nantes/comments/1lgcjsj/cherche_guitariste_pour_accompagnement_sur/",
-  "ok": false,
-  "why": "старый: 507 дн."
- },
- {
-  "id": "t3_1ldn5nl",
-  "src": "поиск Reddit (языки)",
-  "title": "Busco banda en España o LATAM urgente!",
-  "text": "🎤 ¡Busco miembros para banda de Death Metal! 🎸🥁 Hola, soy un vocalista de 11 años de Galicia (España) y estoy buscando formar una banda de Death Metal con gente de entre 10 y 15 años de España o Latinoamérica. 🎶 Influencias: Death, Obituary, GoreChant (mi banda actual), con estilo old school y toques de metal clásico. 🧟‍♂️ Letras oscuras, riffs pesados y mucha actitud. 💀 Busco: Guitarrista Bajista",
-  "link": "https://www.reddit.com/r/FindABand/comments/1ldn5nl/busco_banda_en_españa_o_latam_urgente/",
-  "ok": false,
-  "why": "старый: 510 дн."
- },
- {
-  "id": "t3_1l7yqm8",
-  "src": "поиск Reddit (языки)",
-  "title": "Formar una banda \"indie\" y rock",
-  "text": "Hola! Soy cantante principiante y quiero formar banda indie para tocar en bares. Busco guitarrista y baterista comprometidos con ganas de aprender y poder crecer juntos. Con estilo tipo Koino Yokan, Estelares, etc. No es necesario tener experiencia, ¡la idea es que todos seamos principiantes para desarrollar habilidades y por sobre todo, divertirnos! submitted by /u/frankpto to r/Cordoba [link] [c",
-  "link": "https://www.reddit.com/r/Cordoba/comments/1l7yqm8/formar_una_banda_indie_y_rock/",
-  "ok": false,
-  "why": "старый: 517 дн."
- },
- {
-  "id": "t3_1l7onox",
-  "src": "поиск Reddit (языки)",
-  "title": "Busco guitarrista o baterista amateur que toque por pizza y wishkey del chino (sala de ensayo paga), Capital y cerquita",
-  "text": "Qué onda wachines. Estoy intentando formar una banda con unos amigos y nos falta gente. Fijos somos un vocalista y un bajista, y hay uno que se tiene 50% de confianza en batería y 50% en guitarra pero no toca hace muchísimo. Despues tengo un violero y un batero pero están más retirados que Malcom Young. Las influencias en términos generales son: Nu-metal: SOAD, Korn, Linkin Park, Slipknot, Dir En ",
-  "link": "https://www.reddit.com/r/argentina/comments/1l7onox/busco_guitarrista_o_baterista_amateur_que_toque/",
-  "ok": false,
-  "why": "старый: 518 дн."
- },
- {
-  "id": "t3_1kikbgf",
-  "src": "поиск Reddit (языки)",
-  "title": "Procuro guitarrista e baterista",
-  "text": "Boas malta, Estou à procura de um guitarrista e de um baterista para integrar uma banda no Porto. Neste momento somos dois (baixista e saxofonista) e procuramos alguém que se identifique com a estética sonora desta playlist que criei com as referências para aquilo que procuramos. Anda muito à volta do post punk, new wave, dark wave, etc. https://open.spotify.com/playlist/685lWZfH1N9ombR55eGDO5?si=",
-  "link": "https://www.reddit.com/r/musicos_portugal/comments/1kikbgf/procuro_guitarrista_e_baterista/",
-  "ok": false,
-  "why": "старый: 549 дн."
- },
- {
-  "id": "t3_1k8pqmp",
-  "src": "поиск Reddit (языки)",
-  "title": "Busco guitarrista para tocar en Open Mics en Madrid (Estilo R&B / Soul)",
-  "text": "Hola! Soy cantante con estilo R&B y soul, y estoy buscando un/a guitarrista con buena onda para colaborar en sesiones de open mic. La idea es compartir escenario, disfrutar la música y crear algo especial juntos. Si te gusta este estilo y te interesa tocar,escríbeme! submitted by /u/AntLeft8260 to r/musicamadrid [link] [comments]",
-  "link": "https://www.reddit.com/r/musicamadrid/comments/1k8pqmp/busco_guitarrista_para_tocar_en_open_mics_en/",
-  "ok": false,
-  "why": "старый: 562 дн."
- },
- {
-  "id": "t3_1iaej90",
-  "src": "поиск Reddit (языки)",
-  "title": "Procuro guitarrista e/ou tecladista em nível iniciante",
-  "text": "Me chamo kopper, moro em Belém do Pará, e estou com um projeto de criar uma banda a mais de um ano, mas não conseguimos. Esse é um projeto de adolescentes com algum interesse em música. Não é nada rentável, é só uma banda de garagem praticamente. Se alguém estiver interessado, manifeste-se no privado submitted by /u/Kopperlarck to r/MusicosDoBrasil [link] [comments]",
-  "link": "https://www.reddit.com/r/MusicosDoBrasil/comments/1iaej90/procuro_guitarrista_eou_tecladista_em_nível/",
-  "ok": false,
-  "why": "старый: 652 дн."
- },
- {
-  "id": "t3_1i66s2h",
-  "src": "поиск Reddit (языки)",
-  "title": "Procuro guitarrista acústico e teclista",
-  "text": "Boas! Sou vocal na zona de Sintra e procuro um trio com teclas e viola para eventos e bares no registo pop soul- Adele, Joss Stone, Amy Winehouse entre outros temas. Videos meus no link: https://www.facebook.com/share/1G2P6y8Fa3/ submitted by /u/Expensive_Draw2534 to r/musicos_portugal [link] [comments]",
-  "link": "https://www.reddit.com/r/musicos_portugal/comments/1i66s2h/procuro_guitarrista_acústico_e_teclista/",
-  "ok": false,
-  "why": "старый: 658 дн."
- },
- {
-  "id": "t3_1hhsu7w",
-  "src": "поиск Reddit (языки)",
-  "title": "Cherche guitariste",
-  "text": "Salut :) je suis une chanteuse (la vingtaine) qui recherche un.e guitariste dans la même tranche d'âge. Le projet serait de faire des reprises et des compos (j'en ai déjà pas mal). L'idée après serait de jouer dans des lieux à Rouen, vraiment pour le fun. Mon univers musical est plutôt pop mais j'aime aussi beaucoup d'autres genres. N'hésitez pas à me contacter par DM pour plus d'infos si vous ête",
-  "link": "https://www.reddit.com/r/rouen/comments/1hhsu7w/cherche_guitariste/",
-  "ok": false,
-  "why": "старый: 690 дн."
- },
- {
-  "id": "t3_1ftnq3q",
-  "src": "поиск Reddit (языки)",
-  "title": "Busco guitarrista rítmico en Bogotá 🇨🇴",
-  "text": "Bueno, la cosa es que tengo una banda tributo a el Rock, Pop Punk, Post Grunge y Nu Metal de los 2000, básicamente exitos de: Yellowcard, Blink 182, Green Day, Three Days Grace, Deftones, Jimmy Eat World... Etc. Nuestro guitarrista rítmico tuvo que dejar la banda y necesitamos uno con urgencia, por un toque que se viene para diciembre y tenemos casi 25 canciones en el repertorio para distribuir. E",
-  "link": "https://www.reddit.com/r/Bogota/comments/1ftnq3q/busco_guitarrista_rítmico_en_bogotá/",
-  "ok": false,
-  "why": "старый: 769 дн."
- },
- {
-  "id": "t3_1ftnhku",
-  "src": "поиск Reddit (языки)",
-  "title": "Busco guitarrista rítmico en Bogotá 🇨🇴",
-  "text": "Bueno, la cosa es que tengo una banda tributo a el Rock, Pop Punk, Post Grunge y Nu Metal de los 2000, básicamente exitos de: Yellowcard, Blink 182, Green Day, Three Days Grace, Deftones, Jimmy Eat World... Etc. Nuestro guitarrista rítmico tuvo que dejar la banda y necesitamos uno con urgencia, por un toque que se viene para diciembre y tenemos casi 25 canciones en el repertorio para distribuir. E",
-  "link": "https://www.reddit.com/r/u_Malifayz/comments/1ftnhku/busco_guitarrista_rítmico_en_bogotá/",
-  "ok": false,
-  "why": "старый: 769 дн."
- },
- {
-  "id": "t3_1ftnh3z",
-  "src": "поиск Reddit (языки)",
-  "title": "Busco guitarrista rítmico en Bogotá 🇨🇴",
-  "text": "Bueno, la cosa es que tengo una banda tributo a el Rock, Pop Punk, Post Grunge y Nu Metal de los 2000, básicamente exitos de: Yellowcard, Blink 182, Green Day, Three Days Grace, Deftones, Jimmy Eat World... Etc. Nuestro guitarrista rítmico tuvo que dejar la banda y necesitamos uno con urgencia, por un toque que se viene para diciembre y tenemos casi 25 canciones en el repertorio para distribuir. E",
-  "link": "https://www.reddit.com/r/Music/comments/1ftnh3z/busco_guitarrista_rítmico_en_bogotá/",
-  "ok": false,
-  "why": "старый: 769 дн."
- },
- {
-  "id": "t3_1ekocir",
-  "src": "поиск Reddit (языки)",
-  "title": "Busco guitarrista y baterista para banda",
-  "text": "Hola soy Daniel toco guitarra bajo y produzco. Ahora toco bajo en una banda llamada pacto de negación. Estamos lanzando ep. También estoy armando otro proyecto tipo pop rock con una amiga vocalista. Estamos buscando guitarrista y baterista. paso enlace de una de las maquetas que estamos trabajando. Escucha Dancingod.mp3 de Danny Cyanure en #SoundCloud https://on.soundcloud.com/rbVFK Cuéntame si te",
-  "link": "https://www.reddit.com/r/musicos_en_BAires/comments/1ekocir/busco_guitarrista_y_baterista_para_banda/",
-  "ok": false,
-  "why": "старый: 826 дн."
- },
- {
-  "id": "t3_1e7vo7u",
-  "src": "поиск Reddit (языки)",
-  "title": "Busco armar una banda, quien se copa?",
-  "text": "Hola, busco guitarrista, bajista, baterista, tecladista tooodo. Yo podria cantar y tocar la otra guitarra, ya tengo pensado varias ideas, tengo composiciones, y me siento mas creativo que nunca. Busco hacer musica diferente, un post punk podria ser, sin ir a lo mas tipico como el rock and roll, grunge, pop y todo eso. Musica reflexiva, oscura, teatralidad, poesia, tragedias. Quien se cope meterse ",
-  "link": "https://www.reddit.com/r/Cordoba/comments/1e7vo7u/busco_armar_una_banda_quien_se_copa/",
-  "ok": false,
-  "why": "старый: 842 дн."
- },
- {
-  "id": "t3_1cqfo11",
-  "src": "поиск Reddit (языки)",
-  "title": "Dino un poroto",
-  "text": "https://ariancole.bandcamp.com/track/sin-cigarros Busco guitarrista/bajista y baterista para banda de folk metal carajo. Canto y hago que toco la guitarra, tengo 100 canciones y nunca tengo tiempo para salir ni tocarlas, menos tengo motivación al no tener músicos. Me gustaría alguien que ande bien para la guitarra que me de una mano para componer y que además sepa tocar bajo, cosa de cambiar roles",
-  "link": "https://www.reddit.com/r/uruguay/comments/1cqfo11/dino_un_poroto/",
-  "ok": false,
-  "why": "старый: 911 дн."
- },
- {
-  "id": "t3_1ce108g",
-  "src": "поиск Reddit (языки)",
-  "title": "Gente para formar una banda de Punk o Grindcore",
-  "text": "Voy a seguir probando suerte hasta encontrar gente que se cope. Yo canto y se hacer screams, tambien se tocar la guitarra pero prefiero encontrar alguien que se ocupe de eso. Basicamente busco: Guitarrista, Bajista, Baterista. Lugar de ensayo olvidense porque vivo en un departamento que moves una silla y te clavan dos denuncias por ruidos molestos. Nada, eso, cualquier cosa escribanme por el priva",
-  "link": "https://www.reddit.com/r/BahiaBlanca/comments/1ce108g/gente_para_formar_una_banda_de_punk_o_grindcore/",
-  "ok": false,
-  "why": "старый: 927 дн."
- },
- {
-  "id": "t3_17xmgm3",
-  "src": "поиск Reddit (языки)",
-  "title": "Suche Gitarristen für Duo",
-  "text": "Ich (M24), Gitarrist mit Band Erfahrung suche schon lange nach einer Person die so wie ich sehr viel und gerne Gitarre spielt, um mit ihr eigene Lieder und/oder Arrangements zu kreieren :) Klassisch/Western/E-Gitarre ist alles möglich! Bin klassisch und mit der Western-Gitarre am versiertesten. Vor allem Fingerstyle ist mein Ding. Habe auch Erfahrung mit eigenen Songs mit ganz coolen Arrangements.",
-  "link": "https://www.reddit.com/r/bielefeld/comments/17xmgm3/suche_gitarristen_für_duo/",
-  "ok": false,
-  "why": "старый: 1088 дн."
- },
- {
-  "id": "t3_12mk95f",
-  "src": "поиск Reddit (языки)",
-  "title": "Busco guitarrista o batero o alguien para hacer una banda!!",
-  "text": "toco el bajo, no tengo lugar para ensayar y por ahora estoy yo solo en el proyecto en la ciudad de Santa fe, me pinta hacer algo tipo sonic youth, sino tirando a radiohead o cualquier cosa. no estoy boludeando, cualquier cosa me mandan, saludos! 👍 submitted by /u/Tutovichgamer to r/SantaFeAR [link] [comments]",
-  "link": "https://www.reddit.com/r/SantaFeAR/comments/12mk95f/busco_guitarrista_o_batero_o_alguien_para_hacer/",
-  "ok": false,
-  "why": "старый: 1305 дн."
- },
- {
-  "id": "t3_uqxy9g",
-  "src": "поиск Reddit (языки)",
-  "title": "Suche Gitarristen/Gitarrenlehrer/Musiker",
-  "text": "Servus Freunde, ich bin 22 und männlich und habe mir kürzlich meine erste E-Gitarre gekauft und möchte lernen diese zu spielen. Daher wollte ich fragen, ob es jemanden aus Mannheim und Umgebung gibt, der mir ein bisschen die basics beibringen und den Weg bereiten möchte! Ich bin derzeit Schüler und habe daher leider nicht die Geldmittel für professionellen Unterricht (welcher sehr kostspielig ist)",
-  "link": "https://www.reddit.com/r/mannheim/comments/uqxy9g/suche_gitarristengitarrenlehrermusiker/",
-  "ok": false,
-  "why": "старый: 1638 дн."
- },
- {
-  "id": "t3_uqj4ip",
-  "src": "поиск Reddit (языки)",
-  "title": "Busco guitarrista para una banda en Caba",
-  "text": "Buenas como va?Estamos buscando guitarrista con ganas de formar parte de un proyecto serio.Hacemos una mezcla de grunge y hard rock. Si estas interesado escribime!.Edad promedio 22 años submitted by /u/No-Hippo776 to r/bandasunderArg [link] [comments]",
-  "link": "https://www.reddit.com/r/bandasunderArg/comments/uqj4ip/busco_guitarrista_para_una_banda_en_caba/",
-  "ok": false,
-  "why": "старый: 1639 дн."
- },
- {
-  "id": "t3_mmfswn",
-  "src": "поиск Reddit (языки)",
-  "title": "Busco guitarrista para duo",
-  "text": "Buenas! Cómo dice el título estoy buscando un/a guitarrista para empezar un proyecto de música propia. La idea es divertirnos y tratar de crear algo piola, yo tengo un par de canciones escritas, con melodía y acordes pero soy bastante queso para tocar la viola y me gustaría que sonarán bien. No busco un músico de conservatorio sino alguien que disfrute creando cosas propias y que se considere crea",
-  "link": "https://www.reddit.com/r/Cordoba/comments/mmfswn/busco_guitarrista_para_duo/",
-  "ok": false,
-  "why": "старый: 2042 дн."
  }
 ]
