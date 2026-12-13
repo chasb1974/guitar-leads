@@ -1,15 +1,28 @@
-# Бот поиска заказов: следит за Reddit и шлёт подходящие посты в Telegram.
+# Бот поиска заказов: Reddit (через архив Arctic Shift), Kwork, Freelancer.com, Telegram-каналы и почта -> Telegram.
 import html as html_mod, os, json, re, time, imaplib, email, urllib.request, urllib.parse, urllib.error, xml.etree.ElementTree as ET
 from email.header import decode_header, make_header
 
-TOKEN = os.environ["TG_TOKEN"]
-CHAT = os.environ["TG_CHAT"]
+# DRY_RUN=1: сухой прогон для проверки. Ничего не шлёт в Telegram, не трогает файлы,
+# показывает в логе всё, что нашёл бы сейчас (без учёта «уже видел»).
+DRY_RUN = os.environ.get("DRY_RUN") == "1"
+TOKEN = os.environ.get("TG_TOKEN", "")
+CHAT = os.environ.get("TG_CHAT", "")
+
+# ---- ВКЛЮЧЕНО / ВЫКЛЮЧЕНО ----
+# Доска AirGigs: отклик там стоит платных кредитов, поэтому по умолчанию выключена.
+# Письма от AirGigs (если заказчик пишет сам) по-прежнему приходят через почту.
+AIRGIGS_BOARD = False
+REDDIT_ON = True      # Reddit через архив Arctic Shift (прямой Reddit блокирует серверы GitHub)
+KWORK_ON = False      # Kwork: продавцом можно быть только гражданину РФ с ИП или самозанятостью — выключен
+FH_ON = True          # Freelancehunt (читаем их канал @FreelancehuntProjects): без Plus 5 бесплатных ставок в день
+JAMHUB_ON = True      # JamHub.kz: объявления групп и музыкантов Казахстана, отклик бесплатный
+FREELANCER_ON = True  # Freelancer.com: 6 бесплатных откликов в месяц
 
 # ---- ГДЕ ИСКАТЬ (можно дописывать свои строки) ----
 SUBS = ["SunoAI", "udiomusic", "WeAreTheMusicMakers", "musicians",
         "songwriters", "makingmusic", "HireAMusician", "forhire"]
 # Вторая лента: отдельным запросом, чтобы не вытеснять посты из основной (лимит 100 записей на ленту)
-SUBS2 = ["Songwriting", "singersongwriter", "indieheads_music", "recordingstudio"]
+SUBS2 = ["Songwriting", "singersongwriter", "recordingstudio", "makinghiphop", "musicproduction"]
 # Поиск на других языках (es, pt, de, fr, tr, it)
 SEARCH2 = ["busco guitarrista", "necesito guitarrista", "guitarrista para grabar",
            "procuro guitarrista", "preciso de guitarrista", "guitarrista para gravar",
@@ -162,7 +175,8 @@ def match(text, body=""):
     return why_not(text, body) == ""
 
 # ---- TELEGRAM-КАНАЛЫ (публичные, читаем веб-версию t.me/s/...) ----
-TG_CHANNELS = ["musiclance", "musician_msk", "spbmuzpoisk", "bandlinksoundcheck"]
+# spbmuzpoisk и bandlinksoundcheck убраны: это чаты, их посты нельзя читать без входа (всегда было 0 постов)
+TG_CHANNELS = ["musiclance", "musician_msk", "rdm_channel"]
 # В каналах нужна именно запись/сессия, а не "ищем гитариста в группу"
 TG_WORK = ["запис", "сессион", "студи", "трек", "партию", "партии", "удалён", "удален",
            "онлайн", "дистанц", "аранжиров", "session", "record", "remote"]
@@ -172,21 +186,40 @@ REPORT_FILE = "report.json"
 UA = {"User-Agent": "Mozilla/5.0 (guitar-leads-bot by chasb1974)"}
 A = "{http://www.w3.org/2005/Atom}"
 
+AS_BASE = "https://arctic-shift.photon-reddit.com/api/posts/search?"
+
+def reddit_posts(sub):
+    """Свежие посты рубрики через архив Arctic Shift: [(id, заголовок, текст, ссылка, возраст в днях)].
+    Архив иногда отвечает «Timeout. Maybe slow down a bit» (422) — тогда ждём и пробуем ещё."""
+    url = AS_BASE + urllib.parse.urlencode({"subreddit": sub, "after": "4d", "limit": 100, "sort": "desc"})
+    last = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = json.loads(r.read().decode("utf-8")).get("data") or []
+            break
+        except urllib.error.HTTPError as e:
+            last = e
+            if e.code not in (422, 429, 500, 502, 503):
+                raise
+            time.sleep(10 * (attempt + 1))
+    else:
+        raise last
+    out = []
+    for d in data:
+        if d.get("removed_by_category") or d.get("selftext") in ("[removed]", "[deleted]"):
+            continue
+        age = int((time.time() - (d.get("created_utc") or time.time())) // 86400)
+        out.append(("t3_" + d["id"], html_mod.unescape(d.get("title") or ""),
+                    clean(d.get("selftext") or ""), "https://www.reddit.com" + (d.get("permalink") or ""), age))
+    return out
+
 def feeds():
-    # Мало запросов с паузой между ними, иначе Reddit отвечает 429 (слишком много запросов)
-    yield "subs", "Reddit", ("https://www.reddit.com/r/" + "+".join(SUBS)
-                             + "/new/.rss?limit=100")
-    yield "subs2", "Reddit 2", ("https://www.reddit.com/r/" + "+".join(SUBS2)
-                                + "/new/.rss?limit=100")
-    q2 = " OR ".join(f'"{x}"' for x in SEARCH2)
-    yield "search2", "поиск Reddit (языки)", ("https://www.reddit.com/search.rss?sort=new&limit=100&q="
-                                              + urllib.parse.quote(q2))
-    q3 = " OR ".join(f'"{x}"' for x in SEARCH3)
-    yield "search3", "поиск Reddit (азия)", ("https://www.reddit.com/search.rss?sort=new&limit=100&q="
-                                             + urllib.parse.quote(q3))
-    q = " OR ".join(f'"{x}"' for x in SEARCH)
-    yield "search", "поиск Reddit", ("https://www.reddit.com/search.rss?sort=new&limit=100&q="
-                                     + urllib.parse.quote(q))
+    for sub in SUBS:
+        yield "subs", "Reddit r/" + sub, sub
+    for sub in SUBS2:
+        yield "subs2", "Reddit r/" + sub, sub
 
 REDDIT_BLOCKED = False   # Reddit отдаёт 403/404/429 серверам GitHub: после первой такой ошибки в этом запуске к нему больше не ходим
 
@@ -284,6 +317,9 @@ def ru(text):
         return ""
 
 def send(text):
+    if DRY_RUN:
+        print("\n----- [в Telegram ушло бы] -----\n" + text + "\n")
+        return
     data = urllib.parse.urlencode({"chat_id": CHAT, "text": text,
                                    "disable_web_page_preview": "true"}).encode()
     urllib.request.urlopen("https://api.telegram.org/bot%s/sendMessage" % TOKEN,
@@ -465,6 +501,221 @@ def ag_why_not(title, body):
         return "мусор: " + m.group(0)
     return ""
 
+# ---- KWORK: биржа проектов, рубрика «Музыка и песни» (30 бесплатных откликов в месяц) ----
+KWORK_CATS = ["23"]          # 23 = Музыка и песни
+KWORK_PAGES = 3
+KWORK_MAX_DAYS = 3
+# Рубрика уже музыкальная, поэтому берём всё, кроме явно чужого: генерация в нейросетях, только текст, озвучка, уроки
+KW_SKIP_RE = re.compile(r"suno|udio|нейросет|сгенерир|нагенерир|\bии[- ]|только текст|текст(?:а)? (?:песни|для песни)|"
+                        r"\bстих|озвуч|диктор|\bурок|обучени|научить|репетитор")
+
+def kwork_list(cat, page):
+    data = urllib.parse.urlencode({"c": cat, "page": page}).encode()
+    req = urllib.request.Request("https://kwork.ru/projects", data=data, headers={
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
+        "X-Requested-With": "XMLHttpRequest", "Accept": "application/json",
+        "Content-Type": "application/x-www-form-urlencoded"})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        return json.loads(r.read().decode("utf-8")).get("data", {}).get("wants") or []
+
+def kwork_age_days(w):
+    try:
+        t = time.mktime(time.strptime(w.get("date_create", "")[:19], "%Y-%m-%d %H:%M:%S"))
+        return max(0, int((time.time() - t) // 86400))
+    except Exception:
+        return None
+
+def kwork_why_not(w):
+    t = (w.get("name", "") + " " + w.get("description", "")).lower()
+    m = KW_SKIP_RE.search(t)
+    if m:
+        return "не наше: " + m.group(0)
+    age = kwork_age_days(w)
+    if age is not None and age > KWORK_MAX_DAYS:
+        return "старый: %d дн." % age
+    return ""
+
+def kwork_check(seen, quiet):
+    out = []
+    for cat in KWORK_CATS:
+        for page in range(1, KWORK_PAGES + 1):
+            wants = kwork_list(cat, page)
+            if not wants:
+                break
+            for w in wants:
+                pid = "kw:%s" % w["id"]
+                why = kwork_why_not(w)
+                print("Kwork", w["id"], w.get("name", "")[:50], "->", why or "ОК")
+                if pid in seen and not DRY_RUN:
+                    continue
+                seen.add(pid)
+                if quiet or why:
+                    continue
+                price = w.get("priceLimit") or ""
+                price = ("до %s ₽" % price.split(".")[0]) if price else ""
+                offers = w.get("kwork_count")
+                info = " · ".join(x for x in [price, ("предложений уже: %s" % offers) if offers is not None else ""] if x)
+                body = (info + "\n\n" if info else "") + clean(w.get("description", ""))[:600]
+                out.append(("Kwork", w.get("name", ""), body, "https://kwork.ru/projects/%s" % w["id"]))
+            time.sleep(2)
+    return out
+
+# ---- FREELANCEHUNT: сайт закрыт для серверов GitHub, поэтому читаем их открытый канал
+# @FreelancehuntProjects с поиском по рубрике (веб-версия t.me/s/... с ?q=) ----
+FH_TAGS = ["#музыка"]
+FH_MAX_DAYS = 4
+FH_SKIP_RE = re.compile(r"suno|udio|нейросет|\bші\b|\bai\b|\bии\b|згенер|сгенер|озвуч|диктор|подкаст|"
+                        r"\bурок|навчан|обучени|репетитор|викладач|преподава|вокалістк|вокалистк|"
+                        r"налашту|настро[йи]|монтаж відео|монтаж видео", re.I)
+
+FH_NO_AI_RE = re.compile(r"(?:без|не|ні|no|not|without|заборонен\w*|запрещен\w*)\s+(?:\S+\s+){0,2}?"
+                         r"(?:ші|ии|ai|нейрос\w*|suno|udio|генерац\w*)", re.I)
+
+def fh_posts(tag):
+    """Посты канала Freelancehunt по хештегу: (id, текст, ссылка на проект, возраст в днях)."""
+    html = get("https://t.me/s/FreelancehuntProjects?q=" + urllib.parse.quote(tag)).decode("utf-8", "replace")
+    out = []
+    for part in html.split('data-post="')[1:]:
+        post = part[:part.index('"')]
+        m = re.search(r'tgme_widget_message_text[^>]*>(.*?)</div>', part, re.S)
+        if not m:
+            continue
+        raw = m.group(1)
+        txt = clean(raw.replace("<br/>", " ").replace("<br>", " "))
+        lm = re.search(r'href="(https://freelancehunt\.com/project/[^"?#]+)', raw) or \
+             re.search(r'href="(https://freelancehunt\.com/project/[^"?#]+)', part)
+        link = lm.group(1) if lm else "https://t.me/" + post
+        dm = re.search(r'<time[^>]*datetime="([^"]+)"', part)
+        age = None
+        if dm:
+            try:
+                t = time.mktime(time.strptime(dm.group(1)[:19], "%Y-%m-%dT%H:%M:%S")) - time.timezone
+                age = max(0, int((time.time() - t) // 86400))
+            except Exception:
+                pass
+        out.append(("fh:" + post, txt, link, age))
+    return out
+
+def fh_check(seen, quiet):
+    out = []
+    for tag in FH_TAGS:
+        posts = fh_posts(tag)
+        print("Freelancehunt", tag, "постов:", len(posts))
+        for pid, txt, link, age in posts:
+            why = ""
+            # «без ИИ», «не ШІ», «no AI» — это запрет нейросетей, такой заказ нам как раз подходит
+            t2 = FH_NO_AI_RE.sub(" ", txt)
+            if FH_SKIP_RE.search(t2):
+                why = "не наше: " + FH_SKIP_RE.search(t2).group(0)
+            elif age is not None and age > FH_MAX_DAYS:
+                why = "старый: %d дн." % age
+            print("Freelancehunt", pid, txt[:60], "->", why or "ОК")
+            if pid in seen and not DRY_RUN:
+                continue
+            seen.add(pid)
+            if quiet or why:
+                continue
+            out.append(("Freelancehunt", "", txt[:500], link))
+    return out
+
+# ---- JAMHUB.KZ: доска музыкантов Казахстана. Берём только объявления, где нужна гитара
+# и есть признаки работы (запись, студия, оплата), а не набор в любительскую группу ----
+JH_MONTHS = {"января": 1, "февраля": 2, "марта": 3, "апреля": 4, "мая": 5, "июня": 6, "июля": 7,
+             "августа": 8, "сентября": 9, "октября": 10, "ноября": 11, "декабря": 12}
+JH_MAX_DAYS = 7
+JH_WORK_RE = re.compile(r"запис|студи|сессион|аранжир|композит|оплат|гонорар|платн|коммерч|за деньги|"
+                        r"корпоратив|свадьб|ресторан|банкет", re.I)
+
+def jh_posts():
+    html = get("https://jamhub.kz/bands").decode("utf-8", "replace")
+    out, done = [], set()
+    for part in html.split('href="/bands/')[1:]:
+        slug = part[:part.index('"')]
+        if slug in done or slug.startswith(("v-", "?")) or "/" in slug:
+            continue
+        chunk = part[:4000]
+        h = re.search(r"<h3[^>]*>(.*?)</h3>", chunk, re.S)
+        if not h:
+            continue
+        done.add(slug)
+        title = clean(h.group(1))
+        texts = [clean(x) for x in re.findall(r"<p[^>]*>(.*?)</p>", chunk, re.S)]
+        body = " · ".join(x for x in texts if x)
+        age = None
+        dm = re.search(r"(\d{1,2}) (" + "|".join(JH_MONTHS) + r") (\d{4})", body)
+        if dm:
+            t = time.mktime((int(dm.group(3)), JH_MONTHS[dm.group(2)], int(dm.group(1)), 12, 0, 0, 0, 0, -1))
+            age = max(0, int((time.time() - t) // 86400))
+        out.append(("jh:" + slug, title, body, "https://jamhub.kz/bands/" + slug, age))
+    return out
+
+def jh_check(seen, quiet):
+    out = []
+    posts = jh_posts()
+    print("JamHub объявлений:", len(posts))
+    for pid, title, body, link, age in posts:
+        t = (title + " " + body).lower()
+        why = ""
+        if "гитар" not in t:
+            why = "нет гитары"
+        elif not JH_WORK_RE.search(t):
+            why = "любительская группа"
+        elif age is not None and age > JH_MAX_DAYS:
+            why = "старое: %d дн." % age
+        print("JamHub", pid, title[:50], "->", why or "ОК")
+        if pid in seen and not DRY_RUN:
+            continue
+        seen.add(pid)
+        if quiet or why:
+            continue
+        out.append(("JamHub.kz", title, body[:500], link))
+    return out
+
+# ---- FREELANCER.COM: открытый поиск проектов (6 бесплатных откликов в месяц) ----
+FL_QUERIES = ["guitar", "guitarist"]
+FL_MAX_DAYS = 3
+FL_SKIP_RE = re.compile(r"\blessons?\b|\bteach|\btutor|\bpaint|airbrush|luthier|repair|setup|physical artist|"
+                        r"\bpickups?\b|\bpedal|\bamp\b|\bfor sale\b|\bbuy\b|logo|\bunpaid\b|no budget")
+FL_REC_RE = re.compile(r"record|track|song|demo|produc|session|solo|arrang|stem|remote|album|\bep\b|melod|riff|"
+                       r"acoustic|electric|backing|cover", re.I)
+
+def fl_check(seen, quiet):
+    out = []
+    for q in FL_QUERIES:
+        url = ("https://www.freelancer.com/api/projects/0.1/projects/active/?" + urllib.parse.urlencode(
+            {"query": q, "limit": 30, "full_description": "true", "sort_field": "time_updated"}))
+        res = json.loads(get(url).decode("utf-8")).get("result", {})
+        for p in res.get("projects") or []:
+            pid = "fl:%s" % p["id"]
+            title = p.get("title") or ""
+            desc = clean(p.get("description") or "")
+            t = (title + " " + desc).lower()
+            age = int((time.time() - (p.get("time_submitted") or time.time())) // 86400)
+            why = ""
+            if "guitar" not in t:
+                why = "нет гитары"
+            elif FL_SKIP_RE.search(t):
+                why = "не наше: " + FL_SKIP_RE.search(t).group(0)
+            elif not FL_REC_RE.search(t):
+                why = "не про запись"
+            elif age > FL_MAX_DAYS:
+                why = "старый: %d дн." % age
+            print("Freelancer", p["id"], title[:50], "->", why or "ОК")
+            if pid in seen and not DRY_RUN:
+                continue
+            seen.add(pid)
+            if quiet or why:
+                continue
+            b = p.get("budget") or {}
+            cur = (p.get("currency") or {}).get("code", "")
+            budget = "бюджет %s–%s %s" % (int(b.get("minimum") or 0), int(b.get("maximum") or 0), cur) if b.get("minimum") else ""
+            bids = (p.get("bid_stats") or {}).get("bid_count")
+            info = " · ".join(x for x in [budget, ("откликов уже: %s" % bids) if bids is not None else ""] if x)
+            body = (info + "\n\n" if info else "") + desc[:600]
+            out.append(("Freelancer.com", title, body, "https://www.freelancer.com/projects/" + p.get("seo_url", str(p["id"]))))
+        time.sleep(2)
+    return out
+
 LEADS_FILE = "leads.json"
 
 def save_leads(items):
@@ -524,34 +775,44 @@ def main():
     leads = []
     nowz = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 
-    for key, name, url in feeds():
+    for key, name, sub in (feeds() if REDDIT_ON else []):
         try:
-            root = ET.fromstring(get(url))
+            posts = reddit_posts(sub)
             ok += 1
         except Exception as e:
             fails += 1
             print("Ошибка", name, e)
             continue
-        quiet = key not in known  # новую ленту в первый раз только запоминаем
-        known.add(key)
-        for en in root.findall(A + "entry"):
-            pid = en.findtext(A + "id")
-            if not pid:
-                continue
-            title = html_mod.unescape(en.findtext(A + "title") or "")
-            body = clean(en.findtext(A + "content"))
-            link = en.find(A + "link").get("href")
-            reason = why_not(title, body, link, key, entry_age_days(en))
+        fkey = "as:" + sub     # новый ключ: в первый раз только запоминаем, чтобы не прислать пачку старого
+        quiet = fkey not in known and not DRY_RUN
+        known.add(fkey)
+        for pid, title, body, link, age in posts:
+            reason = why_not(title, body, link, key, age)
             if reason != "нет гитары":
                 report.append({"id": pid, "src": name, "title": title[:200],
                                "text": body[:400], "link": link,
                                "ok": reason == "", "why": reason})
-            if pid in seen:
+            if pid in seen and not DRY_RUN:
                 continue
             seen.add(pid)
             if not quiet and reason == "":
                 found.append((name, title, body[:300], link))
-        time.sleep(10)
+        print(name, "постов:", len(posts))
+        time.sleep(3)
+
+    switches = {"kwork": KWORK_ON, "freelancer": FREELANCER_ON, "freelancehunt": FH_ON, "jamhub": JAMHUB_ON}
+    for src, fn, fkey in (("Kwork", kwork_check, "kwork"), ("Freelancer.com", fl_check, "freelancer"),
+                          ("Freelancehunt", fh_check, "freelancehunt"), ("JamHub.kz", jh_check, "jamhub")):
+        if not switches[fkey]:
+            print(src, "выключен")
+            continue
+        try:
+            quiet = fkey not in known and not DRY_RUN
+            for item in fn(seen, quiet):
+                found.append(item)
+            known.add(fkey)
+        except Exception as e:
+            print("Ошибка", src, e)
 
     tg_ok = 0
     for ch in TG_CHANNELS:
@@ -561,10 +822,10 @@ def main():
         except Exception as e:
             print("Ошибка Telegram", ch, e)
             continue
-        quiet = ("tg:" + ch) not in known
+        quiet = ("tg:" + ch) not in known and not DRY_RUN
         known.add("tg:" + ch)
         for pid, txt, link in posts:
-            if pid in seen:
+            if pid in seen and not DRY_RUN:
                 continue
             seen.add(pid)
             if not quiet and tg_match(txt):
@@ -573,6 +834,8 @@ def main():
         time.sleep(3)
 
     try:
+        if not AIRGIGS_BOARD:
+            raise StopIteration
         aquiet = "airgigs" not in known
         ag_jobs, ag_on = ag_check(seen, aquiet)
         if ag_on:
@@ -586,6 +849,8 @@ def main():
                 msg += f"\n\n🇷🇺 ПЕРЕВОД:\n{tr}"
             send(f"{msg}\n\n{link}"[:4000])
             leads.append({"src": "AirGigs", "title": title, "body": body[:500], "tr": tr, "link": link, "at": nowz})
+    except StopIteration:
+        print("Доска AirGigs выключена (AIRGIGS_BOARD = False)")
     except Exception as e:
         print("Ошибка AirGigs", e)
         if st.get("ag_err_day") != time.strftime("%Y-%m-%d"):
@@ -595,7 +860,7 @@ def main():
     mails = []
     try:
         mquiet = "mail" not in known
-        mails, mail_on = check_mail(seen, mquiet)
+        mails, mail_on = ([], False) if DRY_RUN else check_mail(seen, mquiet)
         if mail_on:
             known.add("mail")
             if mquiet:
@@ -609,12 +874,17 @@ def main():
         tr = ru(f"{subj}\n\n{txt}")
         send((f"📩 {site}: {subj}\n\n{txt}" + (f"\n\n🇷🇺 ПЕРЕВОД:\n{tr}" if tr else ""))[:4000])
 
-    if first:
+    if first and not DRY_RUN:
         send(f"✅ Бот запущен. Слежу за {ok} лентами. Новые посты буду присылать сюда.")
     else:
+        if DRY_RUN:
+            print("Найдено всего:", len(found), "(в Telegram ушли бы первые 15)")
         for name, title, body, link in found[:15]:
-            tr = "" if re.search("[а-яё]", (title + body).lower()) else ru(f"{title}\n\n{body}")
-            msg = f"🎸 {name}\n{title}\n\n{body}".replace("\n\n\n", "\n\n")
+            tt = (title + body).lower()
+            # русский текст не переводим; английский и украинский (Freelancehunt) — переводим
+            tr = "" if re.search("[а-яё]", tt) and not re.search("[іїєґ]", tt) else ru(f"{title}\n\n{body}")
+            icon = "💼" if name.startswith(("Kwork", "Freelancer", "Freelancehunt", "JamHub")) else "🎸"
+            msg = f"{icon} {name}\n{title}\n\n{body}".replace("\n\n\n", "\n\n")
             if tr:
                 msg += f"\n\n🇷🇺 ПЕРЕВОД:\n{tr}"
             send(f"{msg}\n\n{link}"[:4000])
@@ -622,6 +892,9 @@ def main():
         for name, title, body, link in found[15:40]:
             leads.append({"src": name, "title": title, "body": body, "tr": "", "link": link, "at": nowz})
 
+    if DRY_RUN:
+        print(f"СУХОЙ ПРОГОН: Reddit-рубрик прочитано {ok}, ошибок {fails}, найдено {len(found)}. Файлы не меняю.")
+        return
     save_leads(leads)
     today = time.strftime("%Y-%m-%d")
     if ok == 0:
@@ -795,6 +1068,8 @@ def watch_activity():
     print("Активность: новых ответов", len(new_msgs))
 
 main()
+if DRY_RUN:
+    raise SystemExit(0)
 try:
     watch_activity()
 except Exception as e:
