@@ -502,6 +502,9 @@ def body_text(msg):
     txt = raw.decode(part.get_content_charset() or "utf-8", "replace")
     return clean(txt)
 
+# Рекламные рассылки площадок (Fiverr шлёт их с announce.fiverr.com), а не письма заказчиков
+MAIL_PROMO_FROM_RE = re.compile(r"@(?:announce|e|email|mail|news|newsletter|marketing|promo|offers?)\.(?:fiverr|airgigs)\.com")
+
 def check_mail(seen, quiet):
     """Возвращает список (сайт, тема, текст) новых писем от площадок."""
     out = []
@@ -512,6 +515,9 @@ def check_mail(seen, quiet):
     m.select("INBOX", readonly=True)
     q = "from:(" + " OR ".join(MAIL_SITES) + ") newer_than:2d"
     typ, data = m.search(None, "X-GM-RAW", '"%s"' % q)
+    # Реклама: письма, которые Gmail сам положил во вкладку «Промоакции»
+    typ, pdata = m.search(None, "X-GM-RAW", '"%s category:promotions"' % q)
+    promo = set(pdata[0].split() if pdata and pdata[0] else [])
     for num in (data[0].split() if data and data[0] else [])[-30:]:
         typ, d = m.fetch(num, "(BODY.PEEK[])")
         msg = email.message_from_bytes(d[0][1])
@@ -521,6 +527,9 @@ def check_mail(seen, quiet):
         seen.add(mid)
         frm = (msg.get("From") or "").lower()
         site = next((n for k, n in MAIL_SITES.items() if k in frm), "Площадка")
+        if num in promo or MAIL_PROMO_FROM_RE.search(frm):
+            print("Пропускаю рекламное письмо:", site, hdr(msg.get("Subject")))
+            continue
         if not quiet:
             out.append((site, hdr(msg.get("Subject")), body_text(msg)[:300]))
     m.logout()
