@@ -1,5 +1,23 @@
 [
  {
+  "id": "t3_1yjnrir",
+  "src": "Reddit r/SunoAI",
+  "title": "The demonetization of AI music is just the beginning",
+  "text": "**Congratulations, AI music is being demonetized. You might be next.** To all the anti-AI crybabies celebrating streaming services demonetizing and removing AI-generated music because they’re supposedly protecting “real artists,” I have some unfortunate news for you. You may be celebrating the creation of the very weapon that could eventually be used against you. Tidal initially demonetized wholly",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1yjnrir/the_demonetization_of_ai_music_is_just_the/",
+  "ok": true,
+  "why": ""
+ },
+ {
+  "id": "t3_1yjmxx9",
+  "src": "Reddit r/SunoAI",
+  "title": "[Vintage Jazz, Vintage Christmas] Take the Sugarplum Ferry | Torchier",
+  "text": "A musical Christmas card for Seattle. Made from a handful of jazz and diminished chords I played on guitar.",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1yjmxx9/vintage_jazz_vintage_christmas_take_the_sugarplum/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
   "id": "t3_1yjkk08",
   "src": "Reddit r/SunoAI",
   "title": "New Suno model?",
@@ -52,15 +70,6 @@
   "link": "https://www.reddit.com/r/SunoAI/comments/1yjalv4/spanish_guitar_soul_ballad_lord_i_just_want_you/",
   "ok": false,
   "why": "никто не ищет"
- },
- {
-  "id": "t3_1yj6enm",
-  "src": "Reddit r/SunoAI",
-  "title": "Is it still possible to create single-instrument tracks in studio and unlimited downloads in studio?",
-  "text": "Hi, about a year ago, I've used Suno studio to add some guitar solos to my own productions (not suno). But over the course of time, studio kept producing complete new instrumental renditions of my track, not isolated guitar solos and/or always the very similar results (same melodies, same sounds). Prompting \"lead guitar only, no other instruments\" etc. wasn't successful and when Studio changed its",
-  "link": "https://www.reddit.com/r/SunoAI/comments/1yj6enm/is_it_still_possible_to_create_singleinstrument/",
-  "ok": false,
-  "why": "вопрос / обсуждение"
  },
  {
   "id": "t3_1yhd6pq",
@@ -320,6 +329,15 @@
   "title": "UA Volt 4 gen 2 line outs way too hot?",
   "text": "I just got a UA Volt 4 gen 2, so I can run my monitors + guitar amp effects return + PA speaker all without re-plugging anything. My Volt 2 worked great for this, running the PA and guitar both in mono from the monitor outs. With the Volt 4, I'm using the Line outs, and the output level is WAY too hot for them. It's so hot that I can hear the signal clearly from the guitar amp with the level turne",
   "link": "https://www.reddit.com/r/musicproduction/comments/1yj8ial/ua_volt_4_gen_2_line_outs_way_too_hot/",
+  "ok": false,
+  "why": "вопрос / обсуждение"
+ },
+ {
+  "id": "t3_1yj6enm",
+  "src": "Reddit r/SunoAI",
+  "title": "Is it still possible to create single-instrument tracks in studio and unlimited downloads in studio?",
+  "text": "Hi, about a year ago, I've used Suno studio to add some guitar solos to my own productions (not suno). But over the course of time, studio kept producing complete new instrumental renditions of my track, not isolated guitar solos and/or always the very similar results (same melodies, same sounds). Prompting \"lead guitar only, no other instruments\" etc. wasn't successful and when Studio changed its",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1yj6enm/is_it_still_possible_to_create_singleinstrument/",
   "ok": false,
   "why": "вопрос / обсуждение"
  },
@@ -2680,23 +2698,5 @@
   "link": "https://www.reddit.com/r/MetalBrasil/comments/1sxo9ua/sou_tecladista_de_metal_extremo_e_procuro/",
   "ok": false,
   "why": "старый: 196 дн."
- },
- {
-  "id": "t3_1sxo8ow",
-  "src": "поиск Reddit (языки)",
-  "title": "Sou tecladista de metal extremo e procuro guitarrista na região de Itapecerica da Serra e Embú Guaçu, que queira dar prosseguimento a um projeto de Gothic/Black Metal.",
-  "text": "submitted by /u/darkerickx to r/GothicMetal [link] [comments]",
-  "link": "https://www.reddit.com/r/GothicMetal/comments/1sxo8ow/sou_tecladista_de_metal_extremo_e_procuro/",
-  "ok": false,
-  "why": "старый: 196 дн."
- },
- {
-  "id": "t3_1swx4ou",
-  "src": "поиск Reddit (языки)",
-  "title": "Sou tecladista de metal extremo e procuro guitarrista na região de Itapecerica da Serra e Embú Guaçu, que queira dar prosseguimento a um projeto de Gothic/Black Metal.",
-  "text": "submitted by /u/darkerickx to r/GothicMetal [link] [comments]",
-  "link": "https://www.reddit.com/r/GothicMetal/comments/1swx4ou/sou_tecladista_de_metal_extremo_e_procuro/",
-  "ok": false,
-  "why": "старый: 197 дн."
  }
 ]
