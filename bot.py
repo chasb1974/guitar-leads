@@ -121,6 +121,29 @@ def sub_of(link):
     m = re.search(r"/r/([^/]+)/", link or "")
     return m.group(1).lower() if m else ""
 
+# Живое выступление на месте (вечеринка, свадьба, ресторан): удалённо такое не сделать.
+# Только явные признаки «приехать и сыграть»; просто «живой звук» в заказе на запись не мешает.
+ONSITE_RE = re.compile(
+    r"\bin[- ]person\b|\bon[- ]?site\b|"
+    r"\b(?:at|during) (?:my|our|the|a|an|his|her) (?:\w+ )?(?:party|wedding|event|venue|restaurant|bar|cafe|caf[eé]|"
+    r"club|hotel|celebration|birthday|ceremony|reception|gathering|dinner|function)\b|"
+    r"\bparty (?:performer|singer|guitarist|musician|band|entertainer)\b|"
+    r"\bwedding (?:singer|guitarist|musician|band|ceremony|reception|gig)\b|"
+    r"\blive (?:music|performance|performer|entertainment|act|set|gig) (?:for|at) (?:my|our|the|a|an)\b|"
+    r"\bperform(?:ing)? live (?:at|for|during)\b|\bevent ?planning\b|\beventplanning\b|"
+    r"корпоратив|на свадьб|на мероприяти|на праздник|на юбилей|на день рождени|в ресторан|в кафе|"
+    r"живое выступлен|живая музыка на|выступить на|выступление на|сыграть на (?:свадьб|празднике|вечеринк|мероприяти)")
+# Но если просят прислать запись — это всё-таки удалённая работа
+ONSITE_OK_RE = re.compile(r"\brecord|\bstems?\b|\bremote(?:ly)?\b|\bwav\b|\bmp3\b|\bsend (?:me |us )?(?:the |a )?(?:track|file|recording)|"
+                          r"запис|удал[её]нн|дистанц")
+
+def onsite(t):
+    """Фраза про выступление на месте, если заказ требует приехать и сыграть вживую; иначе пусто."""
+    m = ONSITE_RE.search(t)
+    if m and not ONSITE_OK_RE.search(t):
+        return m.group(0)
+    return ""
+
 def why_not(title, body, link="", feed="subs", age=None):
     """Пусто, если пост подходит; иначе причина, почему отброшен.
     link/feed/age: только для Reddit-лент (ссылка поста, ключ ленты, возраст в днях)."""
@@ -132,6 +155,8 @@ def why_not(title, body, link="", feed="subs", age=None):
         return "старый: %d дн." % age
     if CLOSED_RE.search(t):
         return "уже закрыт / нашли гитариста"
+    if onsite(t):
+        return "живое выступление на месте: " + onsite(t)
     sub = sub_of(link)
     if sub in SKIP_SUBS:
         return "рубрика не про заказы: r/" + sub
@@ -278,6 +303,8 @@ def tg_why_not(text):
             return "мусор: " + x
     if TG_BAND_RE.search(t):
         return "группа / концерт"
+    if onsite(t):
+        return "живое выступление на месте: " + onsite(t)
     who = TG_WHO_RE.search(t)
     if who and "гитар" not in who.group(1):
         return "ищут не гитариста"
@@ -710,6 +737,8 @@ def fh_check(seen, quiet):
             t2 = FH_NO_AI_RE.sub(" ", txt)
             if FH_SKIP_RE.search(t2):
                 why = "не наше: " + FH_SKIP_RE.search(t2).group(0)
+            elif onsite(t2.lower()):
+                why = "живое выступление на месте: " + onsite(t2.lower())
             elif age is not None and age > FH_MAX_DAYS:
                 why = "старый: %d дн." % age
             print("Freelancehunt", pid, txt[:60], "->", why or "ОК")
@@ -761,6 +790,8 @@ def jh_check(seen, quiet):
         why = ""
         if "гитар" not in t:
             why = "нет гитары"
+        elif onsite(t):
+            why = "живое выступление на месте: " + onsite(t)
         elif not JH_WORK_RE.search(t):
             why = "любительская группа"
         elif age is not None and age > JH_MAX_DAYS:
@@ -799,6 +830,8 @@ def fl_check(seen, quiet):
                 why = "нет гитары"
             elif FL_SKIP_RE.search(t):
                 why = "не наше: " + FL_SKIP_RE.search(t).group(0)
+            elif onsite(t + " " + (p.get("seo_url") or "").lower()):
+                why = "живое выступление на месте: " + onsite(t + " " + (p.get("seo_url") or "").lower())
             elif not FL_REC_RE.search(t):
                 why = "не про запись"
             elif age > FL_MAX_DAYS:
