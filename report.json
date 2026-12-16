@@ -1,5 +1,23 @@
 [
  {
+  "id": "t3_1ym4znn",
+  "src": "Reddit r/SunoAI",
+  "title": "[Suno 6.1] Modern Electro-Soul & Contemporary R&B — \"Electrified\" (Funk Guitar, Analog Bass & High Falsetto + Prompt)",
+  "text": "Tried blending modern Electro-Soul and Contemporary R&B at 104 BPM—clean funky muted guitar licks, rubbery analog synth bass, tight rimshots, and soaring falsetto climaxes. Style Prompt used: \"Modern Electro-Soul & Contemporary R&B, 104 BPM, E Minor, punchy tight rimshot snare, rubbery analog synth bassline, clean funky muted electric guitar licks, lush nocturnal synth pads, expressive velvet male",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1ym4znn/suno_61_modern_electrosoul_contemporary_rb/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1ym35ea",
+  "src": "Reddit r/SunoAI",
+  "title": "[blues] ben nako ia expérience- what's on your mind",
+  "text": "A short live improvisation on guitar and vocals (\"gibberish\"), recorded with a small room mic and then simmered in Suno AI.",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1ym35ea/blues_ben_nako_ia_expérience_whats_on_your_mind/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
   "id": "t3_1ylya81",
   "src": "Reddit r/SunoAI",
   "title": "[French Chanson] Le petit carrousel by Meurt Ice",
@@ -16,15 +34,6 @@
   "link": "https://www.reddit.com/r/SunoAI/comments/1yluag5/japanese_hajarakucore_metalcore_amaterasu_i_was/",
   "ok": false,
   "why": "никто не ищет (длинное рассуждение)"
- },
- {
-  "id": "t3_1yln88i",
-  "src": "Reddit r/SunoAI",
-  "title": "[Reggae Rock] The Vibe | Verse 2 by Echoes of Justice",
-  "text": "Here is Verse 2 from \"The Vibe,\" an upcoming midtempo reggae-rock and alternative rock track dropping January 1, 2027. Built around clipped offbeat delay guitars, a warm deep bass groove, and laid-back drums—made for sunset walks, campfire hangouts, and leaving the noise behind. Listen to more Echoes of Justice (and find the pre-save link at the top): [https://linktr.ee/echoes\\_justice](https://li",
-  "link": "https://www.reddit.com/r/SunoAI/comments/1yln88i/reggae_rock_the_vibe_verse_2_by_echoes_of_justice/",
-  "ok": false,
-  "why": "никто не ищет"
  },
  {
   "id": "t3_1ylmraw",
@@ -180,13 +189,22 @@
   "why": "ищут не гитариста"
  },
  {
-  "id": "t3_1yjlp13",
-  "src": "Reddit r/musicians",
-  "title": "How to write solos?",
-  "text": "I’ve been writing some songs that need solos but every time I try to write one in the key of it. It just kinda sounds dumb. I would want to write an interesting solo like Santerias solo or others but it’s just hard. I know basic theory on guitar. A little help?",
-  "link": "https://www.reddit.com/r/musicians/comments/1yjlp13/how_to_write_solos/",
+  "id": "t3_1ym52v5",
+  "src": "Reddit r/Songwriting",
+  "title": "Good enough for social media?",
+  "text": "This is a song I wrote ages ago, I’ve been doing it for myself for about a couple of years, and really been enjoying it. I recently started using instagram properly, just following friends and what not, sharing my travel pictures. I am pretty self-conscious about my voice, and every time I listen to this all I hear are the bum guitar notes and strained vocals. I want to share something that has be",
+  "link": "https://www.reddit.com/r/Songwriting/comments/1ym52v5/good_enough_for_social_media/",
   "ok": false,
-  "why": "заголовок: how to "
+  "why": "вопрос / обсуждение"
+ },
+ {
+  "id": "t3_1ym2k7v",
+  "src": "Reddit r/Songwriting",
+  "title": "Take care of your instruments, y’all",
+  "text": "I might be a total moron. I was having the worst dry spell ever, and I was feeling like shit because of it. Thought I’d lost my writing ability. Then, after hours of trying to come up with something, I looked down at my guitar. The strings were practically green with gunk. The fretboard was covered in gunk. The neck was covered in gunk, too. The body was — you guessed it — covered in gunk. My body",
+  "link": "https://www.reddit.com/r/Songwriting/comments/1ym2k7v/take_care_of_your_instruments_yall/",
+  "ok": false,
+  "why": "никто не ищет"
  },
  {
   "id": "t3_1ylxwn4",
@@ -331,6 +349,24 @@
   "link": "https://www.reddit.com/r/musicproduction/comments/1ykwts6/gift_help_laptop_recs/",
   "ok": false,
   "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yln88i",
+  "src": "Reddit r/SunoAI",
+  "title": "[Reggae Rock] The Vibe | Verse 2 by Echoes of Justice",
+  "text": "Here is Verse 2 from \"The Vibe,\" an upcoming midtempo reggae-rock and alternative rock track dropping January 1, 2027. Built around clipped offbeat delay guitars, a warm deep bass groove, and laid-back drums—made for sunset walks, campfire hangouts, and leaving the noise behind. Listen to more Echoes of Justice (and find the pre-save link at the top): [https://linktr.ee/echoes\\_justice](https://li",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1yln88i/reggae_rock_the_vibe_verse_2_by_echoes_of_justice/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yjlp13",
+  "src": "Reddit r/musicians",
+  "title": "How to write solos?",
+  "text": "I’ve been writing some songs that need solos but every time I try to write one in the key of it. It just kinda sounds dumb. I would want to write an interesting solo like Santerias solo or others but it’s just hard. I know basic theory on guitar. A little help?",
+  "link": "https://www.reddit.com/r/musicians/comments/1yjlp13/how_to_write_solos/",
+  "ok": false,
+  "why": "заголовок: how to "
  },
  {
   "id": "t3_1yldxnd",
@@ -2662,41 +2698,5 @@
   "link": "https://www.reddit.com/r/NativeInstruments/comments/1van1j7/tuning_and_midi_mapping_in_session_guitarist/",
   "ok": false,
   "why": "старый: 103 дн."
- },
- {
-  "id": "t3_1v99o8p",
-  "src": "поиск Reddit",
-  "title": "Session guitarist for work",
-  "text": "I’m an independent artist and guitarist living in Ravet. Been playing the guitar for over 11 years. Can play alternative, rock, ambient, pop. Hmu if you need any creative work done on your next song. submitted by /u/Rabidmusician to r/punejobs [link] [comments]",
-  "link": "https://www.reddit.com/r/punejobs/comments/1v99o8p/session_guitarist_for_work/",
-  "ok": false,
-  "why": "старый: 104 дн."
- },
- {
-  "id": "t3_1v8vn4v",
-  "src": "поиск Reddit",
-  "title": "Buddy Guy: “Stone Crazy” (1961)",
-  "text": "https://en.wikipedia.org/wiki/Buddy\\_Guy?wprov=sfti1#: “ George \" Buddy \" Guy (born July 30, 1936)[[1]](app://en.wikipedia.org/wiki/Buddy_Guy#cite_note-1)is an American [blues](app://en.wikipedia.org/wiki/Blues) guitarist and singer-songwriter. He is an exponent of [Chicago blues](app://en.wikipedia.org/wiki/Chicago_blues) who has influenced generations of guitarists including [Eric Clapton](app:/",
-  "link": "https://www.reddit.com/r/60sMusic/comments/1v8vn4v/buddy_guy_stone_crazy_1961/",
-  "ok": false,
-  "why": "старый: 105 дн."
- },
- {
-  "id": "t3_1v2uvph",
-  "src": "поиск Reddit",
-  "title": "Ampsims vs Re-Amping",
-  "text": "I’m producing for a client who loves my mixes and is very happy with the product, but mentioned to me about the other producer he works with has him spend hundreds of dollars on hiring a session guitarist and going through the process of re-amping the tracks he makes with the other guy. To be clear, this is not something I suggest he does or am involved in at all, they are two separate products. H",
-  "link": "https://www.reddit.com/r/audioengineering/comments/1v2uvph/ampsims_vs_reamping/",
-  "ok": false,
-  "why": "старый: 111 дн."
- },
- {
-  "id": "t3_1v2sr2q",
-  "src": "поиск Reddit",
-  "title": "Guitarists who break strings all the time....how?",
-  "text": "I am 33 years old, and i've been playing since I was 13. 20 years....and not 20 years of noodling...I've been in MANY different bands. Metal bands, rock bands, a fusion thing at one point.. gigged hard all through my late teens and early 20s, and currently work full time as an audio engineer/ session guitarist/ recording studio owner. I've owned more guitars than I can remember, bought and sold, p",
-  "link": "https://www.reddit.com/r/Guitar/comments/1v2sr2q/guitarists_who_break_strings_all_the_timehow/",
-  "ok": false,
-  "why": "старый: 111 дн."
  }
 ]
