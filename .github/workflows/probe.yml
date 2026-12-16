@@ -1,0 +1,18 @@
+# Временный: сухой прогон бота на ветке leads-v2 (без отправки в Telegram)
+name: probe-leads-v2
+on:
+  push:
+    branches: [leads-v2]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python bot.py
+        env:
+          DRY_RUN: "1"
