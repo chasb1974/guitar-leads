@@ -1,28 +1,37 @@
 [
  {
-  "id": "t3_1ym4znn",
+  "id": "t3_1ymlh7x",
   "src": "Reddit r/SunoAI",
-  "title": "[Suno 6.1] Modern Electro-Soul & Contemporary R&B — \"Electrified\" (Funk Guitar, Analog Bass & High Falsetto + Prompt)",
-  "text": "Tried blending modern Electro-Soul and Contemporary R&B at 104 BPM—clean funky muted guitar licks, rubbery analog synth bass, tight rimshots, and soaring falsetto climaxes. Style Prompt used: \"Modern Electro-Soul & Contemporary R&B, 104 BPM, E Minor, punchy tight rimshot snare, rubbery analog synth bassline, clean funky muted electric guitar licks, lush nocturnal synth pads, expressive velvet male",
-  "link": "https://www.reddit.com/r/SunoAI/comments/1ym4znn/suno_61_modern_electrosoul_contemporary_rb/",
+  "title": "Anyone wants to produce my album?",
+  "text": "I created a 14 track album over the last 10 months, and I think I'm finished in Suno. I think the songs are solid, and sound genuine. I feel that i went beyond slop here; a lot of the songs are based on my old guitar recordings and melodies, and they tell the story of my early love life and general state of mind. I would now download the mp3's and upload them to streaming sites as-is. That is my c",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1ymlh7x/anyone_wants_to_produce_my_album/",
+  "ok": false,
+  "why": "ищут не гитариста"
+ },
+ {
+  "id": "t3_1yml7xk",
+  "src": "Reddit r/SunoAI",
+  "title": "How to get back the v5.5 audio quality",
+  "text": "A least for metal songs v6.1 is better than v6.0. That said, still V5.5 had better audio quality, even though it had it's own flaws, like sound degradation, volume increased and becoming harsh at the end, etc... That said, with V6.1 at least for now, sound degradation is gone, and the volume fluctuation is still there, but under control somewhat. Ok getting things closer to V5.5, and by doing so t",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1yml7xk/how_to_get_back_the_v55_audio_quality/",
+  "ok": false,
+  "why": "заголовок: how to "
+ },
+ {
+  "id": "t3_1ymjvns",
+  "src": "Reddit r/SunoAI",
+  "title": "6.1 is extraordinary",
+  "text": "Okay, after fiddling around with it all morning, I can say that it is far better at being given instructions. But this also means the problem most people are going to have with it is that it is far better at being given instructions. You now have far more control over the composition of your pieces. However, that also means knowing more about what you're doing will help considerably. What I've dis",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1ymjvns/61_is_extraordinary/",
   "ok": false,
   "why": "никто не ищет"
  },
  {
-  "id": "t3_1ym35ea",
+  "id": "t3_1ymfn5b",
   "src": "Reddit r/SunoAI",
-  "title": "[blues] ben nako ia expérience- what's on your mind",
-  "text": "A short live improvisation on guitar and vocals (\"gibberish\"), recorded with a small room mic and then simmered in Suno AI.",
-  "link": "https://www.reddit.com/r/SunoAI/comments/1ym35ea/blues_ben_nako_ia_expérience_whats_on_your_mind/",
-  "ok": false,
-  "why": "никто не ищет"
- },
- {
-  "id": "t3_1ylya81",
-  "src": "Reddit r/SunoAI",
-  "title": "[French Chanson] Le petit carrousel by Meurt Ice",
-  "text": "Sharing *Le petit carrousel* by **Meurt Ice**, a French chanson blending quiet everyday moments—morning routines, the garden, guitar, and wishing winter away—with images of a carousel and trips to Florence. Would love to hear your thoughts on the mood, lyrics, and sound!",
-  "link": "https://www.reddit.com/r/SunoAI/comments/1ylya81/french_chanson_le_petit_carrousel_by_meurt_ice/",
+  "title": "Comparison Playlist V6 to V6.01 and V6.01-Wild - Metal Guitar Instrumental",
+  "text": "​ Here is a playlist showing some comparisons between V6 and V6.01 and V6.01-Wild: https://suno.com/playlist/fb6fac65-b688-4b41-8bbc-f0a72907c758 With some of my brief notes on each: All versions are covers of the original - no prompt changes. Same Song: \\[Metal Guitar Instrumental\\] The Journey to Parts Unknown This will be part of a new album by Captain Starstring . . . Original Captain Starstri",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1ymfn5b/comparison_playlist_v6_to_v601_and_v601wild_metal/",
   "ok": false,
   "why": "никто не ищет"
  },
@@ -106,6 +115,15 @@
   "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yjgrm6/most_simple_arrangement_tricks_that_exists/",
   "ok": false,
   "why": "вопрос / обсуждение"
+ },
+ {
+  "id": "t3_1ymkfx8",
+  "src": "Reddit r/musicians",
+  "title": "Ugh...AI posters",
+  "text": "AI used sparingly as a tool is fine; I've used it to fix photos with minor faults where they would otherwise be fantastic. I always make our own posters; it can be a lot of work, but I think it's worth it. The AI poster thing, however, is just getting way out of hand. One venue we played at a few weeks ago decided to start going full onboard with AI posters to announce the week's band. Imagine my ",
+  "link": "https://www.reddit.com/r/musicians/comments/1ymkfx8/ughai_posters/",
+  "ok": false,
+  "why": "никто не ищет"
  },
  {
   "id": "t3_1ymckwi",
@@ -243,15 +261,6 @@
   "why": "вопрос / обсуждение"
  },
  {
-  "id": "t3_1ykcama",
-  "src": "Reddit r/Songwriting",
-  "title": "How to write a sad song with major chords",
-  "text": "I'm sorry if this is a dumb question. I've always wanted to write music but I've never understood how modern musicians (like in the pop/rock genre) write four chord songs in major keys that sound so sad, emotive, and melancholic. Every time i sit down with my guitar to write a song, the vocal melody always comes out sounding childish and shallow. For an example, Placeholder by Story so Far is most",
-  "link": "https://www.reddit.com/r/Songwriting/comments/1ykcama/how_to_write_a_sad_song_with_major_chords/",
-  "ok": false,
-  "why": "заголовок: how to "
- },
- {
   "id": "t3_1yl406s",
   "src": "Reddit r/singersongwriter",
   "title": "[Collab / Production] Producer & mixing engineer offering full creative commitment on singles or albums (Slacker, Neo-Psych, Folk) — No AI, no generic pop",
@@ -313,6 +322,42 @@
   "link": "https://www.reddit.com/r/musicproduction/comments/1yld86l/so_im_looking_to_start_playing_around_with_music/",
   "ok": false,
   "why": "никто не ищет (слово «ищу» только в тексте песни)"
+ },
+ {
+  "id": "t3_1ym4znn",
+  "src": "Reddit r/SunoAI",
+  "title": "[Suno 6.1] Modern Electro-Soul & Contemporary R&B — \"Electrified\" (Funk Guitar, Analog Bass & High Falsetto + Prompt)",
+  "text": "Tried blending modern Electro-Soul and Contemporary R&B at 104 BPM—clean funky muted guitar licks, rubbery analog synth bass, tight rimshots, and soaring falsetto climaxes. Style Prompt used: \"Modern Electro-Soul & Contemporary R&B, 104 BPM, E Minor, punchy tight rimshot snare, rubbery analog synth bassline, clean funky muted electric guitar licks, lush nocturnal synth pads, expressive velvet male",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1ym4znn/suno_61_modern_electrosoul_contemporary_rb/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1ym35ea",
+  "src": "Reddit r/SunoAI",
+  "title": "[blues] ben nako ia expérience- what's on your mind",
+  "text": "A short live improvisation on guitar and vocals (\"gibberish\"), recorded with a small room mic and then simmered in Suno AI.",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1ym35ea/blues_ben_nako_ia_expérience_whats_on_your_mind/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1ylya81",
+  "src": "Reddit r/SunoAI",
+  "title": "[French Chanson] Le petit carrousel by Meurt Ice",
+  "text": "Sharing *Le petit carrousel* by **Meurt Ice**, a French chanson blending quiet everyday moments—morning routines, the garden, guitar, and wishing winter away—with images of a carousel and trips to Florence. Would love to hear your thoughts on the mood, lyrics, and sound!",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1ylya81/french_chanson_le_petit_carrousel_by_meurt_ice/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1ykcama",
+  "src": "Reddit r/Songwriting",
+  "title": "How to write a sad song with major chords",
+  "text": "I'm sorry if this is a dumb question. I've always wanted to write music but I've never understood how modern musicians (like in the pop/rock genre) write four chord songs in major keys that sound so sad, emotive, and melancholic. Every time i sit down with my guitar to write a song, the vocal melody always comes out sounding childish and shallow. For an example, Placeholder by Story so Far is most",
+  "link": "https://www.reddit.com/r/Songwriting/comments/1ykcama/how_to_write_a_sad_song_with_major_chords/",
+  "ok": false,
+  "why": "заголовок: how to "
  },
  {
   "id": "t3_1ykzvcl",
@@ -2653,50 +2698,5 @@
   "link": "https://www.reddit.com/r/audioware/comments/1vjdj69/plugin_boutique_native_instruments_manufacturer/",
   "ok": false,
   "why": "старый: 93 дн."
- },
- {
-  "id": "t3_1vj71mf",
-  "src": "поиск Reddit",
-  "title": "Need guitarist for solo on 2 tracks",
-  "text": "UPDATE: I now have a solo, so I’m good for now. I am nearing the completion of my next project and I thought I would give these songs guitar solos. Now the song was remotely kinda inspired by 60s melodic rock songs, so the guitar solo shouldn’t be that hardcore or overly done, but it should still be fun and complex. One of the other songs is an alternative rock song, but the guitar solo can be a b",
-  "link": "https://www.reddit.com/r/MusicInTheMaking/comments/1vj71mf/need_guitarist_for_solo_on_2_tracks/",
-  "ok": false,
-  "why": "старый: 93 дн."
- },
- {
-  "id": "t3_1vhv0zr",
-  "src": "поиск Reddit",
-  "title": "Need Guitarist",
-  "text": "submitted by /u/Akash_Sharma10 to r/NCRClubs [link] [comments]",
-  "link": "https://www.reddit.com/r/NCRClubs/comments/1vhv0zr/need_guitarist/",
-  "ok": false,
-  "why": "старый: 95 дн."
- },
- {
-  "id": "t3_1vhv0n7",
-  "src": "поиск Reddit",
-  "title": "Need Guitarist",
-  "text": "Hey Guys! My name is Akash and I’m a vocalist, I’m planning to form my own band and start performing in clubs and mehfils. The only issue I’m facing is, I don’t know how to play any instrument. If you play any instrument good enough to match the scale and have good knowledge, we can jam together and perform for some good money and fun! Region : Ghaziabad (preferred) and Delhi NCR submitted by /u/A",
-  "link": "https://www.reddit.com/r/ghaziabad/comments/1vhv0n7/need_guitarist/",
-  "ok": false,
-  "why": "старый: 95 дн."
- },
- {
-  "id": "t3_1vbxb66",
-  "src": "поиск Reddit",
-  "title": "Need guitarist for deathcore project!",
-  "text": "I’m doing a mostly-online Deathcore project, but using preset guitars in FL sucks, I’m hoping to find someone to do some studio recordings! submitted by /u/Warm_Pause_6431 to r/FindABand [link] [comments]",
-  "link": "https://www.reddit.com/r/FindABand/comments/1vbxb66/need_guitarist_for_deathcore_project/",
-  "ok": false,
-  "why": "старый: 102 дн."
- },
- {
-  "id": "t3_1vbfaaz",
-  "src": "поиск Reddit",
-  "title": "Fireflies was the song that helped me prove to myself that I was no longer a beginner. This song was designed with my teacher after many discussions and much research on what makes someone 'intermedia",
-  "text": ">>THE FREE COURSE One song called \"fireflies\" is going to teach you the 10 skills that we felt really separate a beginner from an intermediate player. There is no catch to this giveaway. There is no hidden fee. All you need is the drive to watch a video once a week and practice regularly for 6 weeks. If you're up for it, we will even meet and check on your progress over zoom for free as well. That",
-  "link": "https://www.reddit.com/r/guitarlessons/comments/1vbfaaz/fireflies_was_the_song_that_helped_me_prove_to/",
-  "ok": false,
-  "why": "старый: 102 дн."
  }
 ]
