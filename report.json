@@ -1,5 +1,14 @@
 [
  {
+  "id": "t3_1yn9144",
+  "src": "Reddit r/SunoAI",
+  "title": "[Progressive Rock] Singularity (Ghost Inside the Dream) by Future’s Past: I used Suno and ChatGPT to create a sci-fi music film about the singularity",
+  "text": "I’m Aaron Davison, the musician behind Future’s Past. For my new song, *Singularity (Ghost Inside the Dream)*, I started by writing the song on guitar and then used Suno to help produce it, incorporating my own guitar playing and vocals into the final recording. For the music video, I used ChatGPT Astra to build a custom rendering engine that allowed me to combine live footage of myself playing gu",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1yn9144/progressive_rock_singularity_ghost_inside_the/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
   "id": "t3_1yn1uob",
   "src": "Reddit r/SunoAI",
   "title": "[Electric Guitar Dream Trance Piano Medley] Series Finale Arthur-verse Medley by Arthur Wegley (ARed)",
@@ -86,6 +95,15 @@
   "title": "I built a free VST3 guitar simulator for songwriting – StrumLabs Guitar Simulator",
   "text": "Hey everyone! I've been working on a project called **StrumLabs Guitar Simulator**, and I'd like to share it with the community. It's a free Windows VST3 plugin designed to help musicians explore guitar-inspired chord progressions and rhythms. A few features: * 🎸 Virtual Strum Pad to play chords and rhythms. * 📷 Camera-based hand tracking for real-time performance. * 🎹 MIDI recording to capture yo",
   "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yk5zf4/i_built_a_free_vst3_guitar_simulator_for/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yn8z8e",
+  "src": "Reddit r/musicians",
+  "title": "I started a band",
+  "text": "We live pretty close, but we see each other very little anyway... We met online and only met irl once to get to know each other. We want to record but we still don't know when and where, but the guitar player has a studio at home. Not all of us are adults, the bass player is 17 (only she is a minor) and is very limited with movements but she is motivated to help us and has no intention of giving u",
+  "link": "https://www.reddit.com/r/musicians/comments/1yn8z8e/i_started_a_band/",
   "ok": false,
   "why": "никто не ищет"
  },
@@ -2680,23 +2698,5 @@
   "link": "https://www.reddit.com/r/IsraelJazz/comments/1w0gnj5/uzi_ramirez_isnt_his_real_name_its_also_the_only/",
   "ok": false,
   "why": "старый: 74 дн."
- },
- {
-  "id": "t3_1vywi24",
-  "src": "поиск Reddit",
-  "title": "Looking to be a musician",
-  "text": "Hi everyone, I'm a multi instrumentalist here and I'm looking to go into the world of becoming a session guitarist for different artists/bands. Do you guys know how or where I can start to get my name out there so I can get recognised by people. Guitar and Drums submitted by /u/Cerial_killer09 to r/SGmusic [link] [comments]",
-  "link": "https://www.reddit.com/r/SGmusic/comments/1vywi24/looking_to_be_a_musician/",
-  "ok": false,
-  "why": "старый: 76 дн."
- },
- {
-  "id": "t3_1vywfmq",
-  "src": "поиск Reddit",
-  "title": "Looking to be a musician",
-  "text": "Hi everyone, I'm a multi instrumentalist here and I'm looking to go into the world of becoming a session guitarist for different artists/bands. Do you guys know how or where I can start to get my name out there so I can get recognised by people. Guitar and Drums submitted by /u/Cerial_killer09 to r/singaporemusicchat [link] [comments]",
-  "link": "https://www.reddit.com/r/singaporemusicchat/comments/1vywfmq/looking_to_be_a_musician/",
-  "ok": false,
-  "why": "старый: 76 дн."
  }
 ]
