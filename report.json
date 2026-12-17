@@ -1,5 +1,14 @@
 [
  {
+  "id": "t3_1ymowtc",
+  "src": "Reddit r/SunoAI",
+  "title": "Viciously Divine — Building an Entire Hard Rock Band Through Suno",
+  "text": "What started as experimenting with Suno has turned into an incredibly rewarding musical journey. I'd like to introduce you to **VICIOUSLY DIVINE**. Slade Havoc and Sable Vex are an imagined hard rock duo with distinct vocal identities, gritty guitars, explosive harmonies, and plenty of attitude. As a musician and songwriter, I've always loved creating music. Suno has given me an entirely new creat",
+  "link": "https://www.reddit.com/r/SunoAI/comments/1ymowtc/viciously_divine_building_an_entire_hard_rock/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
   "id": "t3_1ymlh7x",
   "src": "Reddit r/SunoAI",
   "title": "Anyone wants to produce my album?",
@@ -36,85 +45,22 @@
   "why": "никто не ищет"
  },
  {
-  "id": "t3_1ym8xl3",
-  "src": "Reddit r/WeAreTheMusicMakers",
-  "title": "Where can i find free videos or classes to learn piano and guitar but for making music not playing other songs",
-  "text": "im trying to progress my music skills past logic pro technicalitys and im trying to find any free learning tools that i could use to learn nessacery theory and tips to improve my production",
-  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1ym8xl3/where_can_i_find_free_videos_or_classes_to_learn/",
+  "id": "t3_1ymqmvn",
+  "src": "Reddit r/musicians",
+  "title": "Places to practice",
+  "text": "I’m a drummer I live in an apartment. drum kits would get Me horrid noise complaints, and I’ve heard awful things about electronic kits… are there places I can go to just play Without my own kit? I know guitar center has practice rooms for lessons but can I rent them? Are there other places that exist? If not there should be cause they’d make bank",
+  "link": "https://www.reddit.com/r/musicians/comments/1ymqmvn/places_to_practice/",
   "ok": false,
   "why": "никто не ищет"
  },
  {
-  "id": "t3_1ylmraw",
-  "src": "Reddit r/WeAreTheMusicMakers",
-  "title": "Why is there suddenly an extreme electronic hiss / buzz from my audio interface?",
-  "text": "I fired up my pc today to play guitar like I do everyday and when I loaded up my modeling software I had this extreme electronic hiss and buzz coming thru my monitor speakers. It seems to get worse as I get closer to my pc itself and better the further away I get which is annoying because I’d like to be able to sit at my computer and use my recording software but the sound is incredibly loud. This",
-  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1ylmraw/why_is_there_suddenly_an_extreme_electronic_hiss/",
+  "id": "t3_1ymp8ph",
+  "src": "Reddit r/musicians",
+  "title": "What's your approach to joining/starting bands - joining a band that already has material or start a band and create material from scratch?",
+  "text": "First post here! I'm a drummer who works at a Music Go Round. One of my new coworkers wants me to jam with him. Its been a while since I've played drums with other musicians since I'm in an apartment and don't practice regularly, so I'm naturally rusty. Anyways, this coworker has a bunch of material and he's essentially trying to start a band that will play his material. My other coworker who's a ",
+  "link": "https://www.reddit.com/r/musicians/comments/1ymp8ph/whats_your_approach_to_joiningstarting_bands/",
   "ok": false,
-  "why": "вопрос / обсуждение"
- },
- {
-  "id": "t3_1ylhwxf",
-  "src": "Reddit r/WeAreTheMusicMakers",
-  "title": "One member constantly disagreeing with the rest of the band and causing tension",
-  "text": "Posting this on behalf of my fiancé who’s the lead guitarist of a deathcore/slam band. He started this group early 2025 and currently has an EP released and is halfway through producing a full length album (everything’s recorded just needs to be mastered) and their bassist is constantly disagreeing with every suggestion made for the direction of the band. Where we live has a huge local scene (wher",
-  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1ylhwxf/one_member_constantly_disagreeing_with_the_rest/",
-  "ok": false,
-  "why": "никто не ищет (длинное рассуждение)"
- },
- {
-  "id": "t3_1yl4c4i",
-  "src": "Reddit r/WeAreTheMusicMakers",
-  "title": "How can I emulate the sound at 2:00 in August Underground by Ethel Cain?",
-  "text": "https://music.youtube.com/watch?v=VfDW-L4gKK4&si=ohoScA43i35lCP65&drli=1 Is this like a super distorted guitar? If so, how can I make a sound like that? Also if so, is it one note or a chord? Sorry, I'm relatively new to all of this, thanks in advance!",
-  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yl4c4i/how_can_i_emulate_the_sound_at_200_in_august/",
-  "ok": false,
-  "why": "вопрос / обсуждение"
- },
- {
-  "id": "t3_1yk6zcl",
-  "src": "Reddit r/WeAreTheMusicMakers",
-  "title": "Trying to record multiple SM57s, what else do I need to buy?",
-  "text": "Hi everyone, I recently made the dumb decision to get 2 sm57 microphones without doing proper research. I want to record guitar better than I have been with my gaming mic, but I really don't understand how any of this works. I want to have multiple microphones picking up sound because thats good or something, but I have no idea what else I need to buy to properly hook this up. I have other equipme",
-  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yk6zcl/trying_to_record_multiple_sm57s_what_else_do_i/",
-  "ok": false,
-  "why": "ищут не гитариста"
- },
- {
-  "id": "t3_1yk5zf4",
-  "src": "Reddit r/WeAreTheMusicMakers",
-  "title": "I built a free VST3 guitar simulator for songwriting – StrumLabs Guitar Simulator",
-  "text": "Hey everyone! I've been working on a project called **StrumLabs Guitar Simulator**, and I'd like to share it with the community. It's a free Windows VST3 plugin designed to help musicians explore guitar-inspired chord progressions and rhythms. A few features: * 🎸 Virtual Strum Pad to play chords and rhythms. * 📷 Camera-based hand tracking for real-time performance. * 🎹 MIDI recording to capture yo",
-  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yk5zf4/i_built_a_free_vst3_guitar_simulator_for/",
-  "ok": false,
-  "why": "никто не ищет"
- },
- {
-  "id": "t3_1yjyz7w",
-  "src": "Reddit r/WeAreTheMusicMakers",
-  "title": "How do I collaborate on a song with someone in another city?",
-  "text": "My friend moved to another city in August and we were halfway through an EP. I produce in Ableton on a Windows laptop. He writes and plays guitar but doesn't use a DAW at all, he just records voice memos on his phone. Right now we're throwing WAVs and memos back and forth on WhatsApp and I've already lost track of which version of the hook is the latest one. How do people actually do this when onl",
-  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yjyz7w/how_do_i_collaborate_on_a_song_with_someone_in/",
-  "ok": false,
-  "why": "коллаборация без оплаты"
- },
- {
-  "id": "t3_1yjiink",
-  "src": "Reddit r/WeAreTheMusicMakers",
-  "title": "Эффект гитарной струны в chameleon",
-  "text": "Здравствуйте, коллеги. Я только начинаю работу со звуком , использую reaper. Там в начале есть синт-бас, но филика звука как у гитарной струны, а не как у синтезатора. Хз, помогите пж, как добиться такого эффекта. У меня пресет в tal- noisemaker, и еще.. Как вы разбираете треки ? Эквалайзером вытаскиваете нужные частоты? Работая ли тема чтобы прослушать мелодию баса поднять его на октаву?",
-  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yjiink/эффект_гитарной_струны_в_chameleon/",
-  "ok": false,
-  "why": "никто не ищет"
- },
- {
-  "id": "t3_1yjgrm6",
-  "src": "Reddit r/WeAreTheMusicMakers",
-  "title": "Most simple arrangement tricks that exists ?",
-  "text": "I am struggling with Arranging Music Tracks. **I am searching for a beginner’s technique, whereby to get started with SIMPLY arranging; are there any such?** Examples of what I am searching for (these are not real ofc) : *1 - Let the drum and bass loop play throughout the track, only change the synth chords for the chorus* *2 - Let the drum and bass loop play throughout the track, only let a guita",
-  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yjgrm6/most_simple_arrangement_tricks_that_exists/",
-  "ok": false,
-  "why": "вопрос / обсуждение"
+  "why": "мусор: joining a band"
  },
  {
   "id": "t3_1ymkfx8",
@@ -185,6 +131,15 @@
   "title": "Picking up a second instrument breaks your brain in the coolest way",
   "text": "Started messing around on guitar after years of strictly playing keys. On a keyboard everything sits in one clean horizontal line. Pitch goes up, hand goes right. Simple. Fretboards are pure chaos by comparison. You get multiple spots for the exact same note and the B string tuning shift throws a wrench right into all your shape patterns. Weirdest side effect though is going back to the bench afte",
   "link": "https://www.reddit.com/r/musicians/comments/1yksgjr/picking_up_a_second_instrument_breaks_your_brain/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1ymrcw0",
+  "src": "Reddit r/Songwriting",
+  "title": "As The Light Fades",
+  "text": "So... I wrote, played, recorded, produced, mixed and mastered this song by myself in an improvised home studio. I did the (live)drums, bass, guitar, synths, vocals, tambourine- the whole gig. I think I'm sort of aware of how limited my skills are on more than half of those aspects. Regardless; your feedback is very much welcome. Shoot it down all you can so it can make me a better musician (hah). ",
+  "link": "https://www.reddit.com/r/Songwriting/comments/1ymrcw0/as_the_light_fades/",
   "ok": false,
   "why": "никто не ищет"
  },
@@ -279,13 +234,13 @@
   "why": "никто не ищет"
  },
  {
-  "id": "t3_1yjgszz",
-  "src": "Reddit r/singersongwriter",
-  "title": "My music should you want to listen to it",
-  "text": "my singing might be off but I love to play the guitar! I hope you don’t mind",
-  "link": "https://www.reddit.com/r/SingerSongwriter/comments/1yjgszz/my_music_should_you_want_to_listen_to_it/",
+  "id": "t3_1ymsdvf",
+  "src": "Reddit r/musicproduction",
+  "title": "How to Mix House with Pixelated Guitars as Leads?",
+  "text": "A track I'm working on is frigging frustrating (semi-funky house song with guitars as leads and an electric bass working it's magic). The guitars have harsh frequencies and trying to make them sound audible at high volumes eats up my headroom and bothers the ears. EQ'ing has been a nightmare and it seems like there's no hope for it. Using Ableton's stock Guitar-Pixelated sounds to be precise.",
+  "link": "https://www.reddit.com/r/musicproduction/comments/1ymsdvf/how_to_mix_house_with_pixelated_guitars_as_leads/",
   "ok": false,
-  "why": "никто не ищет"
+  "why": "заголовок: how to "
  },
  {
   "id": "t3_1ylyza1",
@@ -322,6 +277,96 @@
   "link": "https://www.reddit.com/r/musicproduction/comments/1yld86l/so_im_looking_to_start_playing_around_with_music/",
   "ok": false,
   "why": "никто не ищет (слово «ищу» только в тексте песни)"
+ },
+ {
+  "id": "t3_1ym8xl3",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "Where can i find free videos or classes to learn piano and guitar but for making music not playing other songs",
+  "text": "im trying to progress my music skills past logic pro technicalitys and im trying to find any free learning tools that i could use to learn nessacery theory and tips to improve my production",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1ym8xl3/where_can_i_find_free_videos_or_classes_to_learn/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1ylmraw",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "Why is there suddenly an extreme electronic hiss / buzz from my audio interface?",
+  "text": "I fired up my pc today to play guitar like I do everyday and when I loaded up my modeling software I had this extreme electronic hiss and buzz coming thru my monitor speakers. It seems to get worse as I get closer to my pc itself and better the further away I get which is annoying because I’d like to be able to sit at my computer and use my recording software but the sound is incredibly loud. This",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1ylmraw/why_is_there_suddenly_an_extreme_electronic_hiss/",
+  "ok": false,
+  "why": "вопрос / обсуждение"
+ },
+ {
+  "id": "t3_1ylhwxf",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "One member constantly disagreeing with the rest of the band and causing tension",
+  "text": "Posting this on behalf of my fiancé who’s the lead guitarist of a deathcore/slam band. He started this group early 2025 and currently has an EP released and is halfway through producing a full length album (everything’s recorded just needs to be mastered) and their bassist is constantly disagreeing with every suggestion made for the direction of the band. Where we live has a huge local scene (wher",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1ylhwxf/one_member_constantly_disagreeing_with_the_rest/",
+  "ok": false,
+  "why": "никто не ищет (длинное рассуждение)"
+ },
+ {
+  "id": "t3_1yl4c4i",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "How can I emulate the sound at 2:00 in August Underground by Ethel Cain?",
+  "text": "https://music.youtube.com/watch?v=VfDW-L4gKK4&si=ohoScA43i35lCP65&drli=1 Is this like a super distorted guitar? If so, how can I make a sound like that? Also if so, is it one note or a chord? Sorry, I'm relatively new to all of this, thanks in advance!",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yl4c4i/how_can_i_emulate_the_sound_at_200_in_august/",
+  "ok": false,
+  "why": "вопрос / обсуждение"
+ },
+ {
+  "id": "t3_1yk6zcl",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "Trying to record multiple SM57s, what else do I need to buy?",
+  "text": "Hi everyone, I recently made the dumb decision to get 2 sm57 microphones without doing proper research. I want to record guitar better than I have been with my gaming mic, but I really don't understand how any of this works. I want to have multiple microphones picking up sound because thats good or something, but I have no idea what else I need to buy to properly hook this up. I have other equipme",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yk6zcl/trying_to_record_multiple_sm57s_what_else_do_i/",
+  "ok": false,
+  "why": "ищут не гитариста"
+ },
+ {
+  "id": "t3_1yk5zf4",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "I built a free VST3 guitar simulator for songwriting – StrumLabs Guitar Simulator",
+  "text": "Hey everyone! I've been working on a project called **StrumLabs Guitar Simulator**, and I'd like to share it with the community. It's a free Windows VST3 plugin designed to help musicians explore guitar-inspired chord progressions and rhythms. A few features: * 🎸 Virtual Strum Pad to play chords and rhythms. * 📷 Camera-based hand tracking for real-time performance. * 🎹 MIDI recording to capture yo",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yk5zf4/i_built_a_free_vst3_guitar_simulator_for/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yjyz7w",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "How do I collaborate on a song with someone in another city?",
+  "text": "My friend moved to another city in August and we were halfway through an EP. I produce in Ableton on a Windows laptop. He writes and plays guitar but doesn't use a DAW at all, he just records voice memos on his phone. Right now we're throwing WAVs and memos back and forth on WhatsApp and I've already lost track of which version of the hook is the latest one. How do people actually do this when onl",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yjyz7w/how_do_i_collaborate_on_a_song_with_someone_in/",
+  "ok": false,
+  "why": "коллаборация без оплаты"
+ },
+ {
+  "id": "t3_1yjiink",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "Эффект гитарной струны в chameleon",
+  "text": "Здравствуйте, коллеги. Я только начинаю работу со звуком , использую reaper. Там в начале есть синт-бас, но филика звука как у гитарной струны, а не как у синтезатора. Хз, помогите пж, как добиться такого эффекта. У меня пресет в tal- noisemaker, и еще.. Как вы разбираете треки ? Эквалайзером вытаскиваете нужные частоты? Работая ли тема чтобы прослушать мелодию баса поднять его на октаву?",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yjiink/эффект_гитарной_струны_в_chameleon/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yjgrm6",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "Most simple arrangement tricks that exists ?",
+  "text": "I am struggling with Arranging Music Tracks. **I am searching for a beginner’s technique, whereby to get started with SIMPLY arranging; are there any such?** Examples of what I am searching for (these are not real ofc) : *1 - Let the drum and bass loop play throughout the track, only change the synth chords for the chorus* *2 - Let the drum and bass loop play throughout the track, only let a guita",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yjgrm6/most_simple_arrangement_tricks_that_exists/",
+  "ok": false,
+  "why": "вопрос / обсуждение"
+ },
+ {
+  "id": "t3_1yjgszz",
+  "src": "Reddit r/singersongwriter",
+  "title": "My music should you want to listen to it",
+  "text": "my singing might be off but I love to play the guitar! I hope you don’t mind",
+  "link": "https://www.reddit.com/r/SingerSongwriter/comments/1yjgszz/my_music_should_you_want_to_listen_to_it/",
+  "ok": false,
+  "why": "никто не ищет"
  },
  {
   "id": "t3_1ym4znn",
@@ -2653,50 +2698,5 @@
   "link": "https://www.reddit.com/r/FindBandmates/comments/1vorq0s/looking_for_band_mates_uk/",
   "ok": false,
   "why": "старый: 87 дн."
- },
- {
-  "id": "t3_1vnireq",
-  "src": "поиск Reddit",
-  "title": "Edit for the audition",
-  "text": "You don't need to be in Syria for it We need guitarist DJ or keyboard (optional) And maybe drummer submitted by /u/Dio6669666 to u/Dio6669666 [link] [comments]",
-  "link": "https://www.reddit.com/r/u_Dio6669666/comments/1vnireq/edit_for_the_audition/",
-  "ok": false,
-  "why": "старый: 89 дн."
- },
- {
-  "id": "t3_1vmsjl3",
-  "src": "поиск Reddit",
-  "title": "Daily Music Brief | August 13, 2026 | Independent Label Distribution Shifts, Streaming Royalty Model Revisions, and Major Festival Safety Mandates",
-  "text": "​ Good morning, music fans. Here's your Daily Music Brief covering the biggest verified music developments from August 12, 2026. A landmark digital distribution agreement transforms how independent artists access global storefronts while streaming platforms finalize new user centric payout thresholds. Independent music distribution has entered a new phase following a comprehensive structural overh",
-  "link": "https://www.reddit.com/r/Music_Playlist_YT/comments/1vmsjl3/daily_music_brief_august_13_2026_independent/",
-  "ok": false,
-  "why": "старый: 89 дн."
- },
- {
-  "id": "t3_1vky7ca",
-  "src": "поиск Reddit",
-  "title": "Duane Allman history behind the name 'SkyDog'",
-  "text": "Before the Allman Brothers, Duane Allman worked as a session guitarist at FAME Studios in Muscle Shoals, Alabama, playing on sessions including Wilson Pickett's version of \"Hey Jude.\" That's where the \"Skydog\" nickname comes from. For anyone in or traveling to the Florence, AL area, there's a festival happening Aug 28–30 that takes its name from that history. Admission is charged, more info at htt",
-  "link": "https://www.reddit.com/r/AmericanaMusic/comments/1vky7ca/duane_allman_history_behind_the_name_skydog/",
-  "ok": false,
-  "why": "старый: 91 дн."
- },
- {
-  "id": "t3_1vky4z9",
-  "src": "поиск Reddit",
-  "title": "Duane Allman history behind the name 'SkyDog'",
-  "text": "Before the Allman Brothers, Duane Allman worked as a session guitarist at FAME Studios in Muscle Shoals, Alabama, playing on sessions including Wilson Pickett's version of \"Hey Jude.\" That's where the \"Skydog\" nickname comes from. For anyone in or traveling to the Florence, AL area, there's a festival happening Aug 28–30 that takes its name from that history. Admission is charged, more info at htt",
-  "link": "https://www.reddit.com/r/FlorenceAl/comments/1vky4z9/duane_allman_history_behind_the_name_skydog/",
-  "ok": false,
-  "why": "старый: 91 дн."
- },
- {
-  "id": "t3_1vjdj69",
-  "src": "поиск Reddit",
-  "title": "[Plugin Boutique] Native Instruments Manufacturer Focus Sale (UP TO 91% OFF)",
-  "text": "Transparency: Use the Affiliate link to support our sub at no extra cost or if you prefer, use the Non-Affiliate link. Sale Page (Affiliate): https://www.pluginboutique.com/deals/23631?a_aid=65285a1a3c976 Sale Page (Non-Affiliate): https://www.pluginboutique.com/deals/23631 ​ Product Price Affiliate Non-Affiliate Komplete Select Band $69.30 (30% OFF) Affiliate Non-Affiliate Komplete Select Electro",
-  "link": "https://www.reddit.com/r/audioware/comments/1vjdj69/plugin_boutique_native_instruments_manufacturer/",
-  "ok": false,
-  "why": "старый: 93 дн."
  }
 ]
