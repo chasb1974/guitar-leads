@@ -81,24 +81,6 @@
   "why": "вопрос / обсуждение"
  },
  {
-  "id": "t3_1yk6zcl",
-  "src": "Reddit r/WeAreTheMusicMakers",
-  "title": "Trying to record multiple SM57s, what else do I need to buy?",
-  "text": "Hi everyone, I recently made the dumb decision to get 2 sm57 microphones without doing proper research. I want to record guitar better than I have been with my gaming mic, but I really don't understand how any of this works. I want to have multiple microphones picking up sound because thats good or something, but I have no idea what else I need to buy to properly hook this up. I have other equipme",
-  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yk6zcl/trying_to_record_multiple_sm57s_what_else_do_i/",
-  "ok": false,
-  "why": "ищут не гитариста"
- },
- {
-  "id": "t3_1yk5zf4",
-  "src": "Reddit r/WeAreTheMusicMakers",
-  "title": "I built a free VST3 guitar simulator for songwriting – StrumLabs Guitar Simulator",
-  "text": "Hey everyone! I've been working on a project called **StrumLabs Guitar Simulator**, and I'd like to share it with the community. It's a free Windows VST3 plugin designed to help musicians explore guitar-inspired chord progressions and rhythms. A few features: * 🎸 Virtual Strum Pad to play chords and rhythms. * 📷 Camera-based hand tracking for real-time performance. * 🎹 MIDI recording to capture yo",
-  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yk5zf4/i_built_a_free_vst3_guitar_simulator_for/",
-  "ok": false,
-  "why": "никто не ищет"
- },
- {
   "id": "t3_1yn8z8e",
   "src": "Reddit r/musicians",
   "title": "I started a band",
@@ -356,6 +338,24 @@
   "title": "Metal Content: Short EP",
   "text": "I played and recorded everything except the drums, which were performed by Robin Stone from Australia. I used Mercuriall SS-11X plugin for the left guitar and Fractal Pasadena for the right. The leads and solos NAM Savage 120 profile. For the keys I used Celestial Strings plugin. [https://on.soundcloud.com/ZvlYGHgPDGQpGhioSY](https://on.soundcloud.com/ZvlYGHgPDGQpGhioSY) Feedback would be apprecia",
   "link": "https://www.reddit.com/r/musicproduction/comments/1ylo2hk/metal_content_short_ep/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yk6zcl",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "Trying to record multiple SM57s, what else do I need to buy?",
+  "text": "Hi everyone, I recently made the dumb decision to get 2 sm57 microphones without doing proper research. I want to record guitar better than I have been with my gaming mic, but I really don't understand how any of this works. I want to have multiple microphones picking up sound because thats good or something, but I have no idea what else I need to buy to properly hook this up. I have other equipme",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yk6zcl/trying_to_record_multiple_sm57s_what_else_do_i/",
+  "ok": false,
+  "why": "ищут не гитариста"
+ },
+ {
+  "id": "t3_1yk5zf4",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "I built a free VST3 guitar simulator for songwriting – StrumLabs Guitar Simulator",
+  "text": "Hey everyone! I've been working on a project called **StrumLabs Guitar Simulator**, and I'd like to share it with the community. It's a free Windows VST3 plugin designed to help musicians explore guitar-inspired chord progressions and rhythms. A few features: * 🎸 Virtual Strum Pad to play chords and rhythms. * 📷 Camera-based hand tracking for real-time performance. * 🎹 MIDI recording to capture yo",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yk5zf4/i_built_a_free_vst3_guitar_simulator_for/",
   "ok": false,
   "why": "никто не ищет"
  },
