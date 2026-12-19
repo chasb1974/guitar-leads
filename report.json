@@ -180,15 +180,6 @@
   "why": "никто не ищет (слово «ищу» только в тексте песни)"
  },
  {
-  "id": "t3_1ylrns3",
-  "src": "Reddit r/Songwriting",
-  "title": "Where do I go from here?",
-  "text": "A few thoughts and questions I wanted to share: On the one hand, I'm wondering if the song works as is, or if it needs a bridge or a C section. I think I actually like this fairly short version, but I am curious to know what other people think and feel. Also, I’m not sure how to go about adding vocals: should I follow the guitar? Or should I do a part without the guitar—leaving just the bass, drum",
-  "link": "https://www.reddit.com/r/Songwriting/comments/1ylrns3/where_do_i_go_from_here/",
-  "ok": false,
-  "why": "мусор: wanted to share"
- },
- {
   "id": "t3_1ymzxon",
   "src": "Reddit r/musicproduction",
   "title": "Looking to improve as a guitarist and musician",
@@ -214,6 +205,15 @@
   "link": "https://www.reddit.com/r/musicproduction/comments/1ylyza1/why_cant_i_push_myself_to_make_anything/",
   "ok": false,
   "why": "мусор: guitar lessons"
+ },
+ {
+  "id": "t3_1ylrns3",
+  "src": "Reddit r/Songwriting",
+  "title": "Where do I go from here?",
+  "text": "A few thoughts and questions I wanted to share: On the one hand, I'm wondering if the song works as is, or if it needs a bridge or a C section. I think I actually like this fairly short version, but I am curious to know what other people think and feel. Also, I’m not sure how to go about adding vocals: should I follow the guitar? Or should I do a part without the guitar—leaving just the bass, drum",
+  "link": "https://www.reddit.com/r/Songwriting/comments/1ylrns3/where_do_i_go_from_here/",
+  "ok": false,
+  "why": "мусор: wanted to share"
  },
  {
   "id": "t3_1ylotkc",
