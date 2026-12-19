@@ -72,15 +72,6 @@
   "why": "никто не ищет (длинное рассуждение)"
  },
  {
-  "id": "t3_1yl4c4i",
-  "src": "Reddit r/WeAreTheMusicMakers",
-  "title": "How can I emulate the sound at 2:00 in August Underground by Ethel Cain?",
-  "text": "https://music.youtube.com/watch?v=VfDW-L4gKK4&si=ohoScA43i35lCP65&drli=1 Is this like a super distorted guitar? If so, how can I make a sound like that? Also if so, is it one note or a chord? Sorry, I'm relatively new to all of this, thanks in advance!",
-  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yl4c4i/how_can_i_emulate_the_sound_at_200_in_august/",
-  "ok": false,
-  "why": "вопрос / обсуждение"
- },
- {
   "id": "t3_1yn8z8e",
   "src": "Reddit r/musicians",
   "title": "I started a band",
@@ -153,15 +144,6 @@
   "why": "вопрос / обсуждение"
  },
  {
-  "id": "t3_1yl9wey",
-  "src": "Reddit r/musicians",
-  "title": "Should I come to our band practice later? (explanation in post)",
-  "text": "So I (30M) have been in an indie band for two years. This band has some strange arrangements, including the ff.: 1) The BL (band leader, 60M) usually wants to start the band practice one hour earlier (6 PM) even though two of our bandmates come around after 7 PM. We end the practice at 9 PM. Despite this, he still demands that everyone in the band pay equally. Our guitarist initially didn't want t",
-  "link": "https://www.reddit.com/r/musicians/comments/1yl9wey/should_i_come_to_our_band_practice_later/",
-  "ok": false,
-  "why": "мусор: unpaid"
- },
- {
   "id": "t3_1yn2ylz",
   "src": "Reddit r/Songwriting",
   "title": "Does anyone else prefer writing songs about weirdly specific stories rather than personal feelings?",
@@ -225,15 +207,6 @@
   "why": "мусор: wanted to share"
  },
  {
-  "id": "t3_1yl8xvc",
-  "src": "Reddit r/Songwriting",
-  "title": "Song about my best friend - how can I write more songs with this sound?",
-  "text": "I wrote this song 2 years ago. I love it and haven’t been able to write anything like it since. This one just seemed to flow out quickly. How can I hone in on this type of music, pick apart the sound of this, find patterns in it that I can use as a reference point? I’m pretty amateur on guitar, I play instruments by ear mostly, so if someone could translate for me- I would appreciate it a lot. I f",
-  "link": "https://www.reddit.com/r/Songwriting/comments/1yl8xvc/song_about_my_best_friend_how_can_i_write_more/",
-  "ok": false,
-  "why": "мусор: i wrote this"
- },
- {
   "id": "t3_1ymzxon",
   "src": "Reddit r/musicproduction",
   "title": "Looking to improve as a guitarist and musician",
@@ -277,6 +250,33 @@
   "link": "https://www.reddit.com/r/musicproduction/comments/1ylo2hk/metal_content_short_ep/",
   "ok": false,
   "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1yl4c4i",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "How can I emulate the sound at 2:00 in August Underground by Ethel Cain?",
+  "text": "https://music.youtube.com/watch?v=VfDW-L4gKK4&si=ohoScA43i35lCP65&drli=1 Is this like a super distorted guitar? If so, how can I make a sound like that? Also if so, is it one note or a chord? Sorry, I'm relatively new to all of this, thanks in advance!",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1yl4c4i/how_can_i_emulate_the_sound_at_200_in_august/",
+  "ok": false,
+  "why": "вопрос / обсуждение"
+ },
+ {
+  "id": "t3_1yl9wey",
+  "src": "Reddit r/musicians",
+  "title": "Should I come to our band practice later? (explanation in post)",
+  "text": "So I (30M) have been in an indie band for two years. This band has some strange arrangements, including the ff.: 1) The BL (band leader, 60M) usually wants to start the band practice one hour earlier (6 PM) even though two of our bandmates come around after 7 PM. We end the practice at 9 PM. Despite this, he still demands that everyone in the band pay equally. Our guitarist initially didn't want t",
+  "link": "https://www.reddit.com/r/musicians/comments/1yl9wey/should_i_come_to_our_band_practice_later/",
+  "ok": false,
+  "why": "мусор: unpaid"
+ },
+ {
+  "id": "t3_1yl8xvc",
+  "src": "Reddit r/Songwriting",
+  "title": "Song about my best friend - how can I write more songs with this sound?",
+  "text": "I wrote this song 2 years ago. I love it and haven’t been able to write anything like it since. This one just seemed to flow out quickly. How can I hone in on this type of music, pick apart the sound of this, find patterns in it that I can use as a reference point? I’m pretty amateur on guitar, I play instruments by ear mostly, so if someone could translate for me- I would appreciate it a lot. I f",
+  "link": "https://www.reddit.com/r/Songwriting/comments/1yl8xvc/song_about_my_best_friend_how_can_i_write_more/",
+  "ok": false,
+  "why": "мусор: i wrote this"
  },
  {
   "id": "t3_1ykzy5g",
