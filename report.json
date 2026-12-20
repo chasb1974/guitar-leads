@@ -45,15 +45,6 @@
   "why": "мусор: my name is"
  },
  {
-  "id": "t3_1ym8xl3",
-  "src": "Reddit r/WeAreTheMusicMakers",
-  "title": "Where can i find free videos or classes to learn piano and guitar but for making music not playing other songs",
-  "text": "im trying to progress my music skills past logic pro technicalitys and im trying to find any free learning tools that i could use to learn nessacery theory and tips to improve my production",
-  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1ym8xl3/where_can_i_find_free_videos_or_classes_to_learn/",
-  "ok": false,
-  "why": "никто не ищет"
- },
- {
   "id": "t3_1yn8z8e",
   "src": "Reddit r/musicians",
   "title": "I started a band",
@@ -108,15 +99,6 @@
   "why": "никто не ищет"
  },
  {
-  "id": "t3_1ymckwi",
-  "src": "Reddit r/musicians",
-  "title": "Flying with guitar",
-  "text": "Just started flying with my guitar and thought I’d drop a quick note on it… I bought a \\~$500 hard shell case on Amazon that is designed for air travel and have been testing it out with a beater guitar. Checking it at the check in counter: tried this once w/ Southwest and it did cost an extra $50 bucks each way but it did make it pretty easy. No issues with the guitar or case and didn’t have to ha",
-  "link": "https://www.reddit.com/r/musicians/comments/1ymckwi/flying_with_guitar/",
-  "ok": false,
-  "why": "никто не ищет"
- },
- {
   "id": "t3_1yn2ylz",
   "src": "Reddit r/Songwriting",
   "title": "Does anyone else prefer writing songs about weirdly specific stories rather than personal feelings?",
@@ -135,15 +117,6 @@
   "why": "никто не ищет"
  },
  {
-  "id": "t3_1ym9im2",
-  "src": "Reddit r/Songwriting",
-  "title": "Singer-songwriter looking for a drum-focused producer/arranger to finish one song (remote)",
-  "text": "hi! i'm Veedoo, a singer-songwriter based in Singapore. what goes where in a song is very clear in my head — melody, bassline, instrumentation, mood. my bottleneck is finishing: limited quiet recording time, a shared room (roommate + construction noise), only a nylon guitar, playing everything tightly to a grid, and programming drums/synths. i'm looking for a producer/arranger who can play or prog",
-  "link": "https://www.reddit.com/r/Songwriting/comments/1ym9im2/singersongwriter_looking_for_a_drumfocused/",
-  "ok": false,
-  "why": "ищут не гитариста"
- },
- {
   "id": "t3_1ymzxon",
   "src": "Reddit r/musicproduction",
   "title": "Looking to improve as a guitarist and musician",
@@ -160,6 +133,33 @@
   "link": "https://www.reddit.com/r/musicproduction/comments/1ymsdvf/how_to_mix_house_with_pixelated_guitars_as_leads/",
   "ok": false,
   "why": "заголовок: how to "
+ },
+ {
+  "id": "t3_1ym8xl3",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "Where can i find free videos or classes to learn piano and guitar but for making music not playing other songs",
+  "text": "im trying to progress my music skills past logic pro technicalitys and im trying to find any free learning tools that i could use to learn nessacery theory and tips to improve my production",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1ym8xl3/where_can_i_find_free_videos_or_classes_to_learn/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1ymckwi",
+  "src": "Reddit r/musicians",
+  "title": "Flying with guitar",
+  "text": "Just started flying with my guitar and thought I’d drop a quick note on it… I bought a \\~$500 hard shell case on Amazon that is designed for air travel and have been testing it out with a beater guitar. Checking it at the check in counter: tried this once w/ Southwest and it did cost an extra $50 bucks each way but it did make it pretty easy. No issues with the guitar or case and didn’t have to ha",
+  "link": "https://www.reddit.com/r/musicians/comments/1ymckwi/flying_with_guitar/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1ym9im2",
+  "src": "Reddit r/Songwriting",
+  "title": "Singer-songwriter looking for a drum-focused producer/arranger to finish one song (remote)",
+  "text": "hi! i'm Veedoo, a singer-songwriter based in Singapore. what goes where in a song is very clear in my head — melody, bassline, instrumentation, mood. my bottleneck is finishing: limited quiet recording time, a shared room (roommate + construction noise), only a nylon guitar, playing everything tightly to a grid, and programming drums/synths. i'm looking for a producer/arranger who can play or prog",
+  "link": "https://www.reddit.com/r/Songwriting/comments/1ym9im2/singersongwriter_looking_for_a_drumfocused/",
+  "ok": false,
+  "why": "ищут не гитариста"
  },
  {
   "id": "t3_1ym52v5",
