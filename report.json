@@ -117,15 +117,6 @@
   "why": "никто не ищет"
  },
  {
-  "id": "t3_1ylz9u8",
-  "src": "Reddit r/musicians",
-  "title": "Torn between learning guitar or cello?",
-  "text": "I’m 34 starting from scratch. I really love both instruments! I’m finally at a point in life where I have both time and money to invest in learning. I know the cello has a steeper learning curve, so I’m leaning towards starting with the cello sooner than later. I also read that guitar technique can translate into poor habits for the cello. Is this true? If so would it be better to do cello than gu",
-  "link": "https://www.reddit.com/r/musicians/comments/1ylz9u8/torn_between_learning_guitar_or_cello/",
-  "ok": false,
-  "why": "вопрос / обсуждение"
- },
- {
   "id": "t3_1yn2ylz",
   "src": "Reddit r/Songwriting",
   "title": "Does anyone else prefer writing songs about weirdly specific stories rather than personal feelings?",
@@ -171,15 +162,6 @@
   "why": "никто не ищет"
  },
  {
-  "id": "t3_1ylxwn4",
-  "src": "Reddit r/Songwriting",
-  "title": "Nothing to say lol",
-  "text": "So like from 2021-2023 I started learning a bunch of different production stuff and also tried picking up guitar and piano and also working on my vocals but once I started sitting down and actually make music I hated everything I did so I gave it up around last summer. I just had nothing interesting to say, which isn’t surprising since I’m chopped with no friends and never been in a relationship p",
-  "link": "https://www.reddit.com/r/Songwriting/comments/1ylxwn4/nothing_to_say_lol/",
-  "ok": false,
-  "why": "никто не ищет (слово «ищу» только в тексте песни)"
- },
- {
   "id": "t3_1ymzxon",
   "src": "Reddit r/musicproduction",
   "title": "Looking to improve as a guitarist and musician",
@@ -196,6 +178,24 @@
   "link": "https://www.reddit.com/r/musicproduction/comments/1ymsdvf/how_to_mix_house_with_pixelated_guitars_as_leads/",
   "ok": false,
   "why": "заголовок: how to "
+ },
+ {
+  "id": "t3_1ylz9u8",
+  "src": "Reddit r/musicians",
+  "title": "Torn between learning guitar or cello?",
+  "text": "I’m 34 starting from scratch. I really love both instruments! I’m finally at a point in life where I have both time and money to invest in learning. I know the cello has a steeper learning curve, so I’m leaning towards starting with the cello sooner than later. I also read that guitar technique can translate into poor habits for the cello. Is this true? If so would it be better to do cello than gu",
+  "link": "https://www.reddit.com/r/musicians/comments/1ylz9u8/torn_between_learning_guitar_or_cello/",
+  "ok": false,
+  "why": "вопрос / обсуждение"
+ },
+ {
+  "id": "t3_1ylxwn4",
+  "src": "Reddit r/Songwriting",
+  "title": "Nothing to say lol",
+  "text": "So like from 2021-2023 I started learning a bunch of different production stuff and also tried picking up guitar and piano and also working on my vocals but once I started sitting down and actually make music I hated everything I did so I gave it up around last summer. I just had nothing interesting to say, which isn’t surprising since I’m chopped with no friends and never been in a relationship p",
+  "link": "https://www.reddit.com/r/Songwriting/comments/1ylxwn4/nothing_to_say_lol/",
+  "ok": false,
+  "why": "никто не ищет (слово «ищу» только в тексте песни)"
  },
  {
   "id": "t3_1ylyza1",
