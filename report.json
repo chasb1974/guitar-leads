@@ -45,33 +45,6 @@
   "why": "мусор: my name is"
  },
  {
-  "id": "t3_1ym8xl3",
-  "src": "Reddit r/WeAreTheMusicMakers",
-  "title": "Where can i find free videos or classes to learn piano and guitar but for making music not playing other songs",
-  "text": "im trying to progress my music skills past logic pro technicalitys and im trying to find any free learning tools that i could use to learn nessacery theory and tips to improve my production",
-  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1ym8xl3/where_can_i_find_free_videos_or_classes_to_learn/",
-  "ok": false,
-  "why": "никто не ищет"
- },
- {
-  "id": "t3_1ylmraw",
-  "src": "Reddit r/WeAreTheMusicMakers",
-  "title": "Why is there suddenly an extreme electronic hiss / buzz from my audio interface?",
-  "text": "I fired up my pc today to play guitar like I do everyday and when I loaded up my modeling software I had this extreme electronic hiss and buzz coming thru my monitor speakers. It seems to get worse as I get closer to my pc itself and better the further away I get which is annoying because I’d like to be able to sit at my computer and use my recording software but the sound is incredibly loud. This",
-  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1ylmraw/why_is_there_suddenly_an_extreme_electronic_hiss/",
-  "ok": false,
-  "why": "старый: 8 дн."
- },
- {
-  "id": "t3_1ylhwxf",
-  "src": "Reddit r/WeAreTheMusicMakers",
-  "title": "One member constantly disagreeing with the rest of the band and causing tension",
-  "text": "Posting this on behalf of my fiancé who’s the lead guitarist of a deathcore/slam band. He started this group early 2025 and currently has an EP released and is halfway through producing a full length album (everything’s recorded just needs to be mastered) and their bassist is constantly disagreeing with every suggestion made for the direction of the band. Where we live has a huge local scene (wher",
-  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1ylhwxf/one_member_constantly_disagreeing_with_the_rest/",
-  "ok": false,
-  "why": "старый: 8 дн."
- },
- {
   "id": "t3_1yn8z8e",
   "src": "Reddit r/musicians",
   "title": "I started a band",
@@ -126,24 +99,6 @@
   "why": "никто не ищет"
  },
  {
-  "id": "t3_1ymckwi",
-  "src": "Reddit r/musicians",
-  "title": "Flying with guitar",
-  "text": "Just started flying with my guitar and thought I’d drop a quick note on it… I bought a \\~$500 hard shell case on Amazon that is designed for air travel and have been testing it out with a beater guitar. Checking it at the check in counter: tried this once w/ Southwest and it did cost an extra $50 bucks each way but it did make it pretty easy. No issues with the guitar or case and didn’t have to ha",
-  "link": "https://www.reddit.com/r/musicians/comments/1ymckwi/flying_with_guitar/",
-  "ok": false,
-  "why": "никто не ищет"
- },
- {
-  "id": "t3_1ylz9u8",
-  "src": "Reddit r/musicians",
-  "title": "Torn between learning guitar or cello?",
-  "text": "I’m 34 starting from scratch. I really love both instruments! I’m finally at a point in life where I have both time and money to invest in learning. I know the cello has a steeper learning curve, so I’m leaning towards starting with the cello sooner than later. I also read that guitar technique can translate into poor habits for the cello. Is this true? If so would it be better to do cello than gu",
-  "link": "https://www.reddit.com/r/musicians/comments/1ylz9u8/torn_between_learning_guitar_or_cello/",
-  "ok": false,
-  "why": "вопрос / обсуждение"
- },
- {
   "id": "t3_1yn2ylz",
   "src": "Reddit r/Songwriting",
   "title": "Does anyone else prefer writing songs about weirdly specific stories rather than personal feelings?",
@@ -160,6 +115,69 @@
   "link": "https://www.reddit.com/r/Songwriting/comments/1ymrcw0/as_the_light_fades/",
   "ok": false,
   "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1ymzxon",
+  "src": "Reddit r/musicproduction",
+  "title": "Looking to improve as a guitarist and musician",
+  "text": "For context, I have been playing guitar for about 5-6 years, and I am as mid as a guitarist can be. I only learned songs mechanically from tabs, with only a basic level of music theory(2 shapes of the major and minor scales+basic chords) and still struggle a bit to play in key when improvising. For Christmas I am getting myself an audio interface and a daw and I want to improve my ability to creat",
+  "link": "https://www.reddit.com/r/musicproduction/comments/1ymzxon/looking_to_improve_as_a_guitarist_and_musician/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1ymsdvf",
+  "src": "Reddit r/musicproduction",
+  "title": "How to Mix House with Pixelated Guitars as Leads?",
+  "text": "A track I'm working on is frigging frustrating (semi-funky house song with guitars as leads and an electric bass working it's magic). The guitars have harsh frequencies and trying to make them sound audible at high volumes eats up my headroom and bothers the ears. EQ'ing has been a nightmare and it seems like there's no hope for it. Using Ableton's stock Guitar-Pixelated sounds to be precise.",
+  "link": "https://www.reddit.com/r/musicproduction/comments/1ymsdvf/how_to_mix_house_with_pixelated_guitars_as_leads/",
+  "ok": false,
+  "why": "заголовок: how to "
+ },
+ {
+  "id": "t3_1ym8xl3",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "Where can i find free videos or classes to learn piano and guitar but for making music not playing other songs",
+  "text": "im trying to progress my music skills past logic pro technicalitys and im trying to find any free learning tools that i could use to learn nessacery theory and tips to improve my production",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1ym8xl3/where_can_i_find_free_videos_or_classes_to_learn/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1ylmraw",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "Why is there suddenly an extreme electronic hiss / buzz from my audio interface?",
+  "text": "I fired up my pc today to play guitar like I do everyday and when I loaded up my modeling software I had this extreme electronic hiss and buzz coming thru my monitor speakers. It seems to get worse as I get closer to my pc itself and better the further away I get which is annoying because I’d like to be able to sit at my computer and use my recording software but the sound is incredibly loud. This",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1ylmraw/why_is_there_suddenly_an_extreme_electronic_hiss/",
+  "ok": false,
+  "why": "старый: 8 дн."
+ },
+ {
+  "id": "t3_1ylhwxf",
+  "src": "Reddit r/WeAreTheMusicMakers",
+  "title": "One member constantly disagreeing with the rest of the band and causing tension",
+  "text": "Posting this on behalf of my fiancé who’s the lead guitarist of a deathcore/slam band. He started this group early 2025 and currently has an EP released and is halfway through producing a full length album (everything’s recorded just needs to be mastered) and their bassist is constantly disagreeing with every suggestion made for the direction of the band. Where we live has a huge local scene (wher",
+  "link": "https://www.reddit.com/r/WeAreTheMusicMakers/comments/1ylhwxf/one_member_constantly_disagreeing_with_the_rest/",
+  "ok": false,
+  "why": "старый: 8 дн."
+ },
+ {
+  "id": "t3_1ymckwi",
+  "src": "Reddit r/musicians",
+  "title": "Flying with guitar",
+  "text": "Just started flying with my guitar and thought I’d drop a quick note on it… I bought a \\~$500 hard shell case on Amazon that is designed for air travel and have been testing it out with a beater guitar. Checking it at the check in counter: tried this once w/ Southwest and it did cost an extra $50 bucks each way but it did make it pretty easy. No issues with the guitar or case and didn’t have to ha",
+  "link": "https://www.reddit.com/r/musicians/comments/1ymckwi/flying_with_guitar/",
+  "ok": false,
+  "why": "никто не ищет"
+ },
+ {
+  "id": "t3_1ylz9u8",
+  "src": "Reddit r/musicians",
+  "title": "Torn between learning guitar or cello?",
+  "text": "I’m 34 starting from scratch. I really love both instruments! I’m finally at a point in life where I have both time and money to invest in learning. I know the cello has a steeper learning curve, so I’m leaning towards starting with the cello sooner than later. I also read that guitar technique can translate into poor habits for the cello. Is this true? If so would it be better to do cello than gu",
+  "link": "https://www.reddit.com/r/musicians/comments/1ylz9u8/torn_between_learning_guitar_or_cello/",
+  "ok": false,
+  "why": "вопрос / обсуждение"
  },
  {
   "id": "t3_1ym9im2",
@@ -205,24 +223,6 @@
   "link": "https://www.reddit.com/r/Songwriting/comments/1ylrns3/where_do_i_go_from_here/",
   "ok": false,
   "why": "мусор: wanted to share"
- },
- {
-  "id": "t3_1ymzxon",
-  "src": "Reddit r/musicproduction",
-  "title": "Looking to improve as a guitarist and musician",
-  "text": "For context, I have been playing guitar for about 5-6 years, and I am as mid as a guitarist can be. I only learned songs mechanically from tabs, with only a basic level of music theory(2 shapes of the major and minor scales+basic chords) and still struggle a bit to play in key when improvising. For Christmas I am getting myself an audio interface and a daw and I want to improve my ability to creat",
-  "link": "https://www.reddit.com/r/musicproduction/comments/1ymzxon/looking_to_improve_as_a_guitarist_and_musician/",
-  "ok": false,
-  "why": "никто не ищет"
- },
- {
-  "id": "t3_1ymsdvf",
-  "src": "Reddit r/musicproduction",
-  "title": "How to Mix House with Pixelated Guitars as Leads?",
-  "text": "A track I'm working on is frigging frustrating (semi-funky house song with guitars as leads and an electric bass working it's magic). The guitars have harsh frequencies and trying to make them sound audible at high volumes eats up my headroom and bothers the ears. EQ'ing has been a nightmare and it seems like there's no hope for it. Using Ableton's stock Guitar-Pixelated sounds to be precise.",
-  "link": "https://www.reddit.com/r/musicproduction/comments/1ymsdvf/how_to_mix_house_with_pixelated_guitars_as_leads/",
-  "ok": false,
-  "why": "заголовок: how to "
  },
  {
   "id": "t3_1ylyza1",
