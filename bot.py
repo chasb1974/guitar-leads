@@ -1,5 +1,5 @@
-# Бот поиска заказов: Reddit (через архив Arctic Shift), Kwork, Freelancer.com, Telegram-каналы и почта -> Telegram.
-import html as html_mod, os, json, re, time, imaplib, email, urllib.request, urllib.parse, urllib.error, xml.etree.ElementTree as ET
+# Бот «Артем»: ответы клиентов (почта, Fiverr), новости для сессионного гитариста и удалённые заказы -> Telegram.
+import html as html_mod, os, json, re, time, imaplib, email, email.utils, urllib.request, urllib.parse, urllib.error, xml.etree.ElementTree as ET
 from email.header import decode_header, make_header
 
 # DRY_RUN=1: сухой прогон для проверки. Ничего не шлёт в Telegram, не трогает файлы,
@@ -15,8 +15,9 @@ AIRGIGS_BOARD = False
 REDDIT_ON = True      # Reddit через архив Arctic Shift (прямой Reddit блокирует серверы GitHub)
 KWORK_ON = False      # Kwork: продавцом можно быть только гражданину РФ с ИП или самозанятостью — выключен
 FH_ON = True          # Freelancehunt (читаем их канал @FreelancehuntProjects): без Plus 5 бесплатных ставок в день
-JAMHUB_ON = True      # JamHub.kz: объявления групп и музыкантов Казахстана, отклик бесплатный
-FREELANCER_ON = True  # Freelancer.com: 6 бесплатных откликов в месяц
+JAMHUB_ON = False     # JamHub.kz: выключен 24.12 — там местные группы Казахстана, а не удалённая запись
+FREELANCER_ON = False # Freelancer.com: выключен 24.12 — бесплатных откликов 6 в месяц, дальше платно
+NEWS_ON = True        # Утренняя подборка новостей для сессионного гитариста (на русском)
 
 # ---- ГДЕ ИСКАТЬ (можно дописывать свои строки) ----
 SUBS = ["SunoAI", "udiomusic", "WeAreTheMusicMakers", "musicians",
@@ -137,8 +138,19 @@ ONSITE_RE = re.compile(
 ONSITE_OK_RE = re.compile(r"\brecord|\bstems?\b|\bremote(?:ly)?\b|\bwav\b|\bmp3\b|\bsend (?:me |us )?(?:the |a )?(?:track|file|recording)|"
                           r"запис|удал[её]нн|дистанц")
 
+# Местный заказ: указан город или надо приехать в студию. Это решает сразу, даже если в тексте есть «запись».
+LOCAL_RE = re.compile(
+    r"\((?:м\.|г\.)?\s*(?:київ|киев|kyiv|kiev|львів|львов|одес+а|харків|харьков|дніпро|днепр|москва|мск|спб|питер|"
+    r"санкт|алматы|астана|минск|ташкент|london|nyc|los angeles|new york|nashville|atlanta|toronto)[^)]*\)|"
+    r"\b(?:м|г)\.\s?(?:київ|киев|москва|алматы|астана|минск)|приїхати|приехать|подъехать|у студію|в студию|"
+    r"в москве|по москве|в києві|в киеве|in[- ]studio\b|local (?:musician|guitarist|players?)|must be (?:located|based|local)|"
+    r"\blocals? only\b|near (?:me|us)\b")
+
 def onsite(t):
     """Фраза про выступление на месте, если заказ требует приехать и сыграть вживую; иначе пусто."""
+    m = LOCAL_RE.search(t)
+    if m:
+        return m.group(0)
     m = ONSITE_RE.search(t)
     if m and not ONSITE_OK_RE.search(t):
         return m.group(0)
@@ -164,8 +176,8 @@ def why_not(title, body, link="", feed="subs", age=None):
         return "личная страница пользователя (реклама), r/" + sub
     if re.search(r"\bcollab|\bcolab|collaborat|\bcolabora", t) and not MONEY_RE.search(t):
         return "коллаборация без оплаты"
-    search_feed = feed in ("search", "search2", "search3")
-    if search_feed and not REMOTE_RE.search(t):
+    # С 24.12 для всех лент: без намёка на удалённую работу это обычно местная группа
+    if not REMOTE_RE.search(t):
         return "нет намёка на удалённую запись (скорее местная группа)"
     for x in SKIP_TITLE:
         if x in tl:
@@ -205,7 +217,8 @@ def match(text, body=""):
 
 # ---- TELEGRAM-КАНАЛЫ (публичные, читаем веб-версию t.me/s/...) ----
 # spbmuzpoisk и bandlinksoundcheck убраны: это чаты, их посты нельзя читать без входа (всегда было 0 постов)
-TG_CHANNELS = ["musiclance", "musician_msk", "rdm_channel"]
+# musician_msk убран 24.12: московский канал, там почти всегда нужно приехать
+TG_CHANNELS = ["musiclance", "rdm_channel"]
 # В каналах нужна именно запись/сессия, а не "ищем гитариста в группу"
 TG_WORK = ["запис", "сессион", "студи", "трек", "партию", "партии", "удалён", "удален",
            "онлайн", "дистанц", "аранжиров", "session", "record", "remote"]
@@ -230,7 +243,9 @@ def reddit_posts(sub):
             break
         except urllib.error.HTTPError as e:
             last = e
-            if e.code not in (422, 429, 500, 502, 503):
+            if e.code not in (301, 422, 429, 500, 502, 503):   # 301 «на себя же» у архива бывает при нагрузке
+                raise
+            if e.code == 301 and attempt >= 1:
                 raise
             time.sleep(10 * (attempt + 1))
     else:
@@ -332,7 +347,8 @@ def tg_posts(ch):
 def clean(html):
     # Сначала убираем теги, потом раскрываем HTML-коды (&#39; &amp; и т.п.),
     # иначе фразы-фильтры вроде "i'm a producer" не находятся в тексте.
-    txt = re.sub(r"<[^>]+>", " ", html or "")
+    txt = re.sub(r"(?is)<(style|script|head)[^>]*>.*?</\1>", " ", html or "")
+    txt = re.sub(r"<[^>]+>", " ", txt)
     return re.sub(r"\s+", " ", html_mod.unescape(txt)).strip()
 
 def _tr_google(text, host):
@@ -529,38 +545,225 @@ def body_text(msg):
     txt = raw.decode(part.get_content_charset() or "utf-8", "replace")
     return clean(txt)
 
-# Рекламные рассылки площадок (Fiverr шлёт их с announce.fiverr.com), а не письма заказчиков
-MAIL_PROMO_FROM_RE = re.compile(r"@(?:announce|e|email|mail|news|newsletter|marketing|promo|offers?)\.(?:fiverr|airgigs)\.com")
+# Рекламные рассылки площадок (Fiverr шлёт рекламу с announce.fiverr.com).
+# Важно: уведомления о сообщениях и заказах Fiverr приходят с noreply@e.fiverr.com — это НЕ реклама.
+MAIL_PROMO_FROM_RE = re.compile(r"@(?:announce|news|newsletter|marketing|promo|offers?)\.(?:fiverr|airgigs)\.com")
+# Письма площадок, которые касаются клиента: сообщение, заказ, отзыв, предложение
+MAIL_CLIENT_SUBJ_RE = re.compile(r"messag|order|review|offer|request|hired?\b|\btip\b|deliver|complet|brief|quote|"
+                                 r"invit|inquir|enquir|сообщени|заказ|отзыв|предложени", re.I)
+# Роботы и автоответы: не ответы людей
+MAIL_ROBOT_FROM_RE = re.compile(r"no-?reply|do-?not-?reply|mailer-daemon|postmaster|notifications?@|bounce", re.I)
+MAIL_AUTO_SUBJ_RE = re.compile(r"automatic reply|auto(?:matic)?[- ]?reply|autoreply|out of (?:the )?office|"
+                               r"undeliver|delivery status|не доставлено|автоответ|abwesenheit|r[ée]ponse automatique|"
+                               r"respuesta autom|risposta automatica|autosvar", re.I)
+# Где в ответе начинается цитата моего письма
+MAIL_QUOTE_RE = re.compile(r"\bOn .{5,120}? wrote:|\bAm .{5,80}? schrieb|\bLe .{5,80}? a écrit|\bEl .{5,80}? escribió|"
+                           r"\b\d{1,2}[./]\d{1,2}[./]\d{2,4}.{0,60}?<[^>]+@[^>]+>|-{3,}\s*Original Message|"
+                           r"\bFrom:\s.{3,120}?\bSent:|\bВ .{3,80}? пишет:|\bОт:\s|________________")
+
+def mail_all_box(m):
+    """Папка «Вся почта» (её имя зависит от языка Gmail, ищем по флагу \\All)."""
+    typ, boxes = m.list()
+    for b in boxes or []:
+        line = b.decode("utf-8", "replace")
+        if "\\All" in line:
+            mm = re.search(r'"([^"]+)"\s*$', line) or re.search(r"(\S+)\s*$", line)
+            return '"%s"' % mm.group(1).strip('"')
+    return '"[Gmail]/All Mail"'
+
+def mail_raw(m, q, *extra):
+    typ, data = m.search(None, *extra, "X-GM-RAW", '"%s"' % q)
+    return data[0].split() if data and data[0] else []
+
+def short_reply(txt):
+    """Текст ответа без процитированного моего письма."""
+    mm = MAIL_QUOTE_RE.search(txt)
+    if mm and mm.start() > 20:
+        txt = txt[:mm.start()]
+    return txt.strip()
+
+def fiverr_text(subj, txt):
+    """Из уведомления Fiverr берём само сообщение клиента или суть заказа."""
+    mm = re.search(r"(\S+) (?:messaged you|left you messages?[^:]*):\s*(.+?)(?:Go to your inbox|\[View link|View message|$)", txt)
+    if mm:
+        return "%s пишет: %s" % (mm.group(1), mm.group(2).strip())
+    mm = re.search(r"Hi [^,]{1,40},\s*(.+?)(?:twitter facebook|This email was intended|$)", txt)
+    return (mm.group(1) if mm else txt).strip()
 
 def check_mail(seen, quiet):
-    """Возвращает список (сайт, тема, текст) новых писем от площадок."""
+    """Новые письма, важные для работы: [(вид, кто, тема, текст)].
+    вид = "site" (сообщение/заказ на Fiverr или AirGigs) или "reply" (ответ человека, которому писал Сергей).
+    В лог (он публичный) пишем только счётчики, без адресов и тем."""
     out = []
     if not MAIL_USER or not MAIL_PASS:
         return out, False
+    me = MAIL_USER.lower()
     m = imaplib.IMAP4_SSL("imap.gmail.com")
     m.login(MAIL_USER, MAIL_PASS)
-    m.select("INBOX", readonly=True)
-    q = "from:(" + " OR ".join(MAIL_SITES) + ") newer_than:2d"
-    typ, data = m.search(None, "X-GM-RAW", '"%s"' % q)
-    # Реклама: письма, которые Gmail сам положил во вкладку «Промоакции»
-    typ, pdata = m.search(None, "X-GM-RAW", '"%s category:promotions"' % q)
-    promo = set(pdata[0].split() if pdata and pdata[0] else [])
-    for num in (data[0].split() if data and data[0] else [])[-30:]:
-        typ, d = m.fetch(num, "(BODY.PEEK[])")
+    m.select(mail_all_box(m), readonly=True)
+    nums = mail_raw(m, "in:inbox newer_than:2d -category:promotions -category:social")
+    stat = {}
+    def note(k):
+        stat[k] = stat.get(k, 0) + 1
+    for num in nums[-60:]:
+        typ, d = m.fetch(num, "(X-GM-THRID BODY.PEEK[])")
+        head = d[0][0].decode("utf-8", "replace")
+        thr = re.search(r"X-GM-THRID (\d+)", head)
         msg = email.message_from_bytes(d[0][1])
         mid = "mail:" + (msg.get("Message-ID") or num.decode())
-        if mid in seen:
+        if mid in seen and not DRY_RUN:
             continue
         seen.add(mid)
-        frm = (msg.get("From") or "").lower()
-        site = next((n for k, n in MAIL_SITES.items() if k in frm), "Площадка")
-        if num in promo or MAIL_PROMO_FROM_RE.search(frm):
-            print("Пропускаю рекламное письмо:", site, hdr(msg.get("Subject")))
+        name, addr = email.utils.parseaddr(msg.get("From") or "")
+        addr = addr.lower()
+        subj = hdr(msg.get("Subject"))
+        if not addr or addr == me:
+            note("моё"); continue
+        site = next((n for k, n in MAIL_SITES.items() if k.lower() in addr), "")
+        domain = addr.split("@")[-1]
+        if domain.endswith(("fiverr.com", "airgigs.com")):
+            if MAIL_PROMO_FROM_RE.search(addr) or not MAIL_CLIENT_SUBJ_RE.search(subj):
+                note("площадка: не про клиента"); continue
+            note("площадка: клиент")
+            txt = body_text(msg)
+            if "fiverr" in domain:
+                txt = fiverr_text(subj, txt)
+            if not quiet:
+                out.append(("site", "Fiverr" if "fiverr" in domain else "AirGigs", subj, txt[:700]))
             continue
+        auto = (msg.get("Auto-Submitted") or "no").lower() != "no" or msg.get("X-Autoreply") or MAIL_AUTO_SUBJ_RE.search(subj)
+        if MAIL_ROBOT_FROM_RE.search(addr) or auto:
+            note("робот / автоответ"); continue
+        # Ответ на рассылку: адресат из списка, или я сам когда-то писал на этот адрес, или в этой переписке есть моё письмо
+        is_reply = bool(site) or bool(mail_raw(m, "in:sent to:%s" % addr)) or \
+            bool(thr and mail_raw(m, "in:sent", "X-GM-THRID", thr.group(1)))
+        if not is_reply:
+            note("не ответ на рассылку"); continue
+        note("ответ на рассылку")
         if not quiet:
-            out.append((site, hdr(msg.get("Subject")), body_text(msg)[:300]))
+            who = site or (hdr(name) + " <" + addr + ">" if name else addr)
+            out.append(("reply", who, subj, short_reply(body_text(msg))[:900]))
     m.logout()
+    print("Почта за 2 дня:", len(nums), "писем;", ", ".join("%s: %d" % kv for kv in sorted(stat.items())) or "нового нет")
     return out, True
+
+# ---- НОВОСТИ ДЛЯ СЕССИОННОГО ГИТАРИСТА: раз в день, утром по Алматы ----
+NEWS_FEEDS = [
+    ("Gearnews", "https://www.gearnews.com/feed/"),
+    ("MusicRadar", "https://www.musicradar.com/feeds.xml"),
+    ("Guitar World", "https://www.guitarworld.com/feeds.xml"),
+    ("Guitar Player", "https://www.guitarplayer.com/feeds.xml"),
+    ("Premier Guitar", "https://www.premierguitar.com/feeds/feed.rss"),
+    ("Guitar.com", "https://guitar.com/feed/"),
+    ("MusicTech", "https://musictech.com/feed/"),
+    ("Music Business Worldwide", "https://www.musicbusinessworldwide.com/feed/"),
+]
+NEWS_MAX = 4            # новостей в одной утренней подборке
+NEWS_MAX_DAYS = 3
+NEWS_HOUR = 7           # не раньше 7 утра по Алматы
+ALMATY = 5 * 3600
+# Про работу сессионного гитариста: запись, удалёнка, студия, звук гитары в компьютере, ИИ-музыка
+NEWS_PRO_RE = re.compile(r"session (?:guitar|musician|player)|sessionman|\brecording\b|\brecord (?:guitars?|parts?|tracks?|at home|remotely)|home studio|\bstudio\b|"
+                         r"audio interface|\binterface\b|\bplug-?ins?\b|amp (?:sim|modell?er|modell?ing|capture)|modell?er|"
+                         r"\bcapture\b|impulse response|\bIRs?\b|\bDI\b|re-?amp|\bdaw\b|cubase|logic pro|ableton|pro tools|"
+                         r"neural dsp|quad cortex|kemper|helix|fractal|tonex|tone ?x\b|neural amp modeler|\bnam\b|"
+                         r"microphone|\bmics?\b|fiverr|airgigs|soundbetter|remote|royalt|\bsuno\b|\budio\b|ai music|"
+                         r"ai-generated|generative ai|musicians? union", re.I)
+# Новинка гитарного железа тоже интересна
+NEWS_GEAR_RE = re.compile(r"\b(?:launch|launches|unveil|unveils|announce[sd]?|introduce[sd]?|debut|new|release[sd]?)\b.{0,60}"
+                          r"\b(?:guitar|pedal|amp|amplifier|acoustic|nylon|classical|strings|pickups?|multi-?effects?)", re.I)
+# Не надо: скидки, рейтинги «лучшее», уроки, светская хроника
+NEWS_SKIP_RE = re.compile(r"\bdeals? (?:of|on|for|alert)\b|\bdeal:|\bsale\b|save \$|\$\d+ off|% off|price drop|discount|black friday|cyber monday|"
+                          r"prime day|\bbest\b|\bvs\.?\b|gift guide|lesson|how to play|chords?\b|tab\b|quiz|"
+                          r"\bdies\b|\bdead at\b|passed away|tribute|setlist|tour dates|reunion|"
+                          r"\bpodcast\b|competition|win an?\b|giveaway|sponsored", re.I)
+
+def news_items(name, url):
+    """[(id, заголовок, описание, ссылка, возраст в днях)] из RSS/Atom."""
+    root = ET.fromstring(get(url))
+    out = []
+    items = root.findall(".//item") or root.findall(A + "entry")
+    for it in items[:40]:
+        title = clean(it.findtext("title") or it.findtext(A + "title") or "")
+        link = (it.findtext("link") or "").strip()
+        if not link:
+            lk = it.find(A + "link")
+            link = lk.get("href") if lk is not None else ""
+        desc = clean(it.findtext("description") or it.findtext(A + "summary") or "")
+        desc = re.sub(r"The post .{0,200} appeared first on .*$", "", desc).strip()
+        ds = it.findtext("pubDate") or it.findtext(A + "published") or it.findtext(A + "updated") or ""
+        age = None
+        try:
+            t = email.utils.parsedate_to_datetime(ds).timestamp() if "," in ds else \
+                time.mktime(time.strptime(ds[:19], "%Y-%m-%dT%H:%M:%S")) - time.timezone
+            age = max(0, int((time.time() - t) // 86400))
+        except Exception:
+            pass
+        gid = (it.findtext("guid") or it.findtext(A + "id") or link).strip()
+        if title and link:
+            out.append(("news:" + gid[-200:], title, desc, link, age))
+    return out
+
+def news_score(title, desc, link=""):
+    t = title + " " + desc
+    if NEWS_SKIP_RE.search(title) or re.search(r"/artists?/|/interviews?/|/lessons?/|/deals?/|/buying-guide", link):
+        return 0
+    s = 0
+    if NEWS_PRO_RE.search(title):
+        s += 3
+    elif NEWS_PRO_RE.search(desc):
+        s += 1
+    if NEWS_GEAR_RE.search(t):
+        s += 2
+    if re.search(r"guitar", t, re.I):
+        s += 1
+    return s
+
+def news_digest(seen, quiet):
+    """Утренняя подборка: (текст для Telegram или "", id новостей, которые вошли)."""
+    cand = []
+    for name, url in NEWS_FEEDS:
+        try:
+            items = news_items(name, url)
+        except Exception as e:
+            print("Новости: ошибка", name, e)
+            continue
+        good = 0
+        for nid, title, desc, link, age in items:
+            if nid in seen and not DRY_RUN:
+                continue
+            if age is not None and age > NEWS_MAX_DAYS:
+                continue
+            sc = news_score(title, desc, link)
+            if sc >= 3:
+                good += 1
+                cand.append((sc, -(age or 0), name, nid, title, desc, link))
+        print("Новости:", name, "записей", len(items), "подходит", good)
+        time.sleep(1)
+    if quiet:
+        return "", []
+    cand.sort(reverse=True)
+    picked, per_src = [], {}
+    for sc, _, name, nid, title, desc, link in cand:
+        if per_src.get(name, 0) >= 2:
+            continue
+        picked.append((name, nid, title, desc, link))
+        per_src[name] = per_src.get(name, 0) + 1
+        if len(picked) >= NEWS_MAX:
+            break
+    parts, ids = [], []
+    for name, nid, title, desc, link in picked:
+        rt = title if is_russian(title) else ru(title)
+        rd = desc[:600] if is_russian(desc) else (ru(desc[:600]) if desc else "")
+        if rt is None or rd is None:
+            print("Новости: перевод не получился, новость отложена:", title[:60])
+            continue
+        parts.append("%d. %s\n%s\n%s: %s" % (len(parts) + 1, rt, rd, name, link))
+        ids.append(nid)
+    if not parts:
+        return "", []
+    day = time.strftime("%d.%m", time.gmtime(time.time() + ALMATY))
+    return ("📰 Новости для сессионного гитариста, " + day + "\n\n" + "\n\n".join(parts))[:4000], ids
 
 # ---- AIRGIGS: доска проектов «Artists Wanted», категория Guitar (открыта без входа) ----
 AG_BASE = "https://www.airgigs.com"
@@ -995,24 +1198,54 @@ def main():
             send("⚠️ Не получается прочитать доску AirGigs. Напиши Claude.")
             st["ag_err_day"] = time.strftime("%Y-%m-%d")
 
+    if "v3_intro" not in known and not DRY_RUN:
+        send("🎸 Артем обновился.\n\n"
+             "Теперь присылаю:\n"
+             "• ответы людей, которым ты писал письма, и сообщения/заказы с Fiverr (из почты);\n"
+             "• каждое утро до 4 новостей для сессионного гитариста на русском;\n"
+             "• заказы только с удалённой записью, где откликаться бесплатно.\n\n"
+             "Больше не присылаю: Freelancer.com (там отклики платные), JamHub и московский канал (местные группы), доску AirGigs.")
+        known.add("v3_intro")
+
+    # Почта: ответы на рассылку и сообщения/заказы Fiverr. Ключ "mail3": при первом запуске новой версии
+    # старые письма только запоминаем, чтобы не прислать пачку уже прочитанного.
     mails = []
     try:
-        mquiet = "mail" not in known
-        mails, mail_on = ([], False) if DRY_RUN else check_mail(seen, mquiet)
-        if mail_on:
-            known.add("mail")
-            if mquiet:
-                send("📬 Почта подключена. Новые письма от AirGigs и Fiverr буду присылать сюда.")
+        mquiet = "mail3" not in known and not DRY_RUN
+        mails, mail_on = check_mail(seen, mquiet)
+        if mail_on and not DRY_RUN:
+            known.add("mail3")
     except Exception as e:
-        print("Ошибка почты", e)
-        if st.get("mail_err_day") != time.strftime("%Y-%m-%d"):
+        print("Ошибка почты", type(e).__name__)
+        if not DRY_RUN and st.get("mail_err_day") != time.strftime("%Y-%m-%d"):
             send("⚠️ Не получается проверить почту Gmail. Напиши Claude.")
             st["mail_err_day"] = time.strftime("%Y-%m-%d")
-    for site, subj, txt in mails[:10]:
-        if is_russian(subj + " " + txt):
-            send(f"📩 {site}: {subj}\n\n{txt}"[:4000])
+    for kind, who, subj, txt in mails[:10]:
+        if kind == "site":
+            head = f"🟢 {who}: {subj}"
         else:
-            send_tr(f"📩 {site}: {subj}\n\n{txt}", f"{subj}\n\n{txt}")
+            head = f"📨 Ответ на твоё письмо\nОт: {who}\nТема: {subj}"
+        if DRY_RUN:
+            print("[почта] ушло бы:", kind, "| длина текста", len(txt))   # лог публичный: без содержимого
+            continue
+        if is_russian(subj + " " + txt):
+            send(f"{head}\n\n{txt}"[:4000])
+        else:
+            send_tr(f"{head}\n\n{txt}", f"{subj}\n\n{txt}")
+
+    # Новости: одна подборка в день, не раньше NEWS_HOUR утра по Алматы
+    almaty_day = time.strftime("%Y-%m-%d", time.gmtime(time.time() + ALMATY))
+    almaty_hour = int(time.strftime("%H", time.gmtime(time.time() + ALMATY)))
+    if NEWS_ON and (DRY_RUN or (st.get("news_day") != almaty_day and almaty_hour >= NEWS_HOUR)):
+        try:
+            text, ids = news_digest(seen, False)
+            if text:
+                send(text)
+            if not DRY_RUN:
+                seen.update(ids)
+                st["news_day"] = almaty_day
+        except Exception as e:
+            print("Ошибка новостей", e)
 
     if first and not DRY_RUN:
         send(f"✅ Бот запущен. Слежу за {ok} лентами. Новые посты буду присылать сюда.")
