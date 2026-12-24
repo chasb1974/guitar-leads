@@ -659,6 +659,7 @@ NEWS_FEEDS = [
     ("Music Business Worldwide", "https://www.musicbusinessworldwide.com/feed/"),
 ]
 NEWS_MAX = 4            # новостей в одной утренней подборке
+NEWS_TODAY_FILE = "news_today.json"   # сегодняшняя подборка для подробного пересказа
 NEWS_MAX_DAYS = 3
 NEWS_HOUR = 7           # не раньше 7 утра по Алматы
 ALMATY = 5 * 3600
@@ -741,7 +742,7 @@ def news_digest(seen, quiet):
         print("Новости:", name, "записей", len(items), "подходит", good)
         time.sleep(1)
     if quiet:
-        return "", []
+        return "", [], []
     cand.sort(reverse=True)
     picked, per_src = [], {}
     for sc, _, name, nid, title, desc, link in cand:
@@ -751,7 +752,7 @@ def news_digest(seen, quiet):
         per_src[name] = per_src.get(name, 0) + 1
         if len(picked) >= NEWS_MAX:
             break
-    parts, ids = [], []
+    parts, ids, items = [], [], []
     for name, nid, title, desc, link in picked:
         rt = title if is_russian(title) else ru(title)
         rd = desc[:600] if is_russian(desc) else (ru(desc[:600]) if desc else "")
@@ -760,10 +761,11 @@ def news_digest(seen, quiet):
             continue
         parts.append("%d. %s\n%s\n%s: %s" % (len(parts) + 1, rt, rd, name, link))
         ids.append(nid)
+        items.append({"source": name, "title": title, "title_ru": rt, "link": link})
     if not parts:
-        return "", []
+        return "", [], []
     day = time.strftime("%d.%m", time.gmtime(time.time() + ALMATY))
-    return ("📰 Новости для сессионного гитариста, " + day + "\n\n" + "\n\n".join(parts))[:4000], ids
+    return ("📰 Новости для сессионного гитариста, " + day + "\n\n" + "\n\n".join(parts))[:4000], ids, items
 
 # ---- AIRGIGS: доска проектов «Artists Wanted», категория Guitar (открыта без входа) ----
 AG_BASE = "https://www.airgigs.com"
@@ -1238,9 +1240,14 @@ def main():
     almaty_hour = int(time.strftime("%H", time.gmtime(time.time() + ALMATY)))
     if NEWS_ON and (DRY_RUN or (st.get("news_day") != almaty_day and almaty_hour >= NEWS_HOUR)):
         try:
-            text, ids = news_digest(seen, False)
+            text, ids, items = news_digest(seen, False)
             if text:
                 send(text)
+            if text and not DRY_RUN:
+                # Для подробного пересказа: Claude по расписанию читает этот файл, пишет пересказ
+                # и кладёт его в outbox/ (оттуда он уходит в Telegram).
+                json.dump({"day": almaty_day, "items": items}, open(NEWS_TODAY_FILE, "w", encoding="utf-8"),
+                          ensure_ascii=False, indent=1)
             if not DRY_RUN:
                 seen.update(ids)
                 st["news_day"] = almaty_day
