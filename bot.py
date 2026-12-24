@@ -243,9 +243,9 @@ def reddit_posts(sub):
             break
         except urllib.error.HTTPError as e:
             last = e
-            if e.code not in (422, 429, 500, 502, 503):
+            if e.code not in (301, 422, 429, 500, 502, 503):   # 301 «на себя же» у архива бывает при нагрузке
                 raise
-            time.sleep(10 * (attempt + 1))
+            time.sleep(15 * (attempt + 1))
     else:
         raise last
     out = []
@@ -661,7 +661,7 @@ NEWS_MAX_DAYS = 3
 NEWS_HOUR = 7           # не раньше 7 утра по Алматы
 ALMATY = 5 * 3600
 # Про работу сессионного гитариста: запись, удалёнка, студия, звук гитары в компьютере, ИИ-музыка
-NEWS_PRO_RE = re.compile(r"session (?:guitar|musician|player)|sessionman|\brecord(?:ing|ed|s)?\b|home studio|\bstudio\b|"
+NEWS_PRO_RE = re.compile(r"session (?:guitar|musician|player)|sessionman|\brecording\b|\brecord (?:guitars?|parts?|tracks?|at home|remotely)|home studio|\bstudio\b|"
                          r"audio interface|\binterface\b|\bplug-?ins?\b|amp (?:sim|modell?er|modell?ing|capture)|modell?er|"
                          r"\bcapture\b|impulse response|\bIRs?\b|\bDI\b|re-?amp|\bdaw\b|cubase|logic pro|ableton|pro tools|"
                          r"neural dsp|quad cortex|kemper|helix|fractal|tonex|tone ?x\b|neural amp modeler|\bnam\b|"
@@ -702,9 +702,9 @@ def news_items(name, url):
             out.append(("news:" + gid[-200:], title, desc, link, age))
     return out
 
-def news_score(title, desc):
+def news_score(title, desc, link=""):
     t = title + " " + desc
-    if NEWS_SKIP_RE.search(title):
+    if NEWS_SKIP_RE.search(title) or re.search(r"/artists?/|/interviews?/|/lessons?/|/deals?/|/buying-guide", link):
         return 0
     s = 0
     if NEWS_PRO_RE.search(title):
@@ -732,7 +732,7 @@ def news_digest(seen, quiet):
                 continue
             if age is not None and age > NEWS_MAX_DAYS:
                 continue
-            sc = news_score(title, desc)
+            sc = news_score(title, desc, link)
             if sc >= 3:
                 good += 1
                 cand.append((sc, -(age or 0), name, nid, title, desc, link))
@@ -1196,6 +1196,15 @@ def main():
             send("⚠️ Не получается прочитать доску AirGigs. Напиши Claude.")
             st["ag_err_day"] = time.strftime("%Y-%m-%d")
 
+    if "v3_intro" not in known and not DRY_RUN:
+        send("🎸 Артем обновился.\n\n"
+             "Теперь присылаю:\n"
+             "• ответы людей, которым ты писал письма, и сообщения/заказы с Fiverr (из почты);\n"
+             "• каждое утро до 4 новостей для сессионного гитариста на русском;\n"
+             "• заказы только с удалённой записью, где откликаться бесплатно.\n\n"
+             "Больше не присылаю: Freelancer.com (там отклики платные), JamHub и московский канал (местные группы), доску AirGigs.")
+        known.add("v3_intro")
+
     # Почта: ответы на рассылку и сообщения/заказы Fiverr. Ключ "mail3": при первом запуске новой версии
     # старые письма только запоминаем, чтобы не прислать пачку уже прочитанного.
     mails = []
@@ -1235,15 +1244,6 @@ def main():
                 st["news_day"] = almaty_day
         except Exception as e:
             print("Ошибка новостей", e)
-
-    if "v3_intro" not in known and not DRY_RUN:
-        send("🎸 Артем обновился.\n\n"
-             "Теперь присылаю:\n"
-             "• ответы людей, которым ты писал письма, и сообщения/заказы с Fiverr (из почты);\n"
-             "• каждое утро до 4 новостей для сессионного гитариста на русском;\n"
-             "• заказы только с удалённой записью, где откликаться бесплатно.\n\n"
-             "Больше не присылаю: Freelancer.com (там отклики платные), JamHub и московский канал (местные группы), доску AirGigs.")
-        known.add("v3_intro")
 
     if first and not DRY_RUN:
         send(f"✅ Бот запущен. Слежу за {ok} лентами. Новые посты буду присылать сюда.")
