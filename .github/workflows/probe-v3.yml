@@ -1,0 +1,22 @@
+# Временный: сухой прогон новой версии на ветке artem-v3 (в Telegram ничего не шлёт, файлы не меняет)
+name: probe-artem-v3
+on:
+  push:
+    branches: [artem-v3]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: arctic-shift diag
+        run: curl -sS -o /dev/null -D - 'https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=forhire&after=4d&limit=5&sort=desc' -A 'Mozilla/5.0 (guitar-leads-bot by chasb1974)' | head -12 || true
+      - run: python bot.py
+        env:
+          DRY_RUN: "1"
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_PASS: ${{ secrets.GMAIL_PASS }}
