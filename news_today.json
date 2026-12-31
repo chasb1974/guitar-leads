@@ -1,11 +1,17 @@
 {
- "day": "2026-12-30",
+ "day": "2026-12-31",
  "items": [
   {
-   "source": "MusicRadar",
-   "title": "11 studio engineering secrets every producer should steal for 2027",
-   "title_ru": "11 секретов студийной инженерии, которые каждый продюсер должен украсть к 2027 году",
-   "link": "https://www.musicradar.com/tutorials/music-production-tutorials/11-studio-engineering-secrets-every-producer-should-steal-for-2027"
+   "source": "Premier Guitar",
+   "title": "Recording Dojo: Make Your DAW Work Smarter, Not Harder",
+   "title_ru": "Recording Dojo: сделайте вашу DAW умнее, а не сложнее",
+   "link": "https://www.premierguitar.com/columns/diy/recording-dojo-make-your-daw-work-smarter-not-harder"
+  },
+  {
+   "source": "Guitar World",
+   "title": "New pickguard offers 50 different tones, taking pickup customization to a whole new level",
+   "title_ru": "Новая накладка предлагает 50 различных тонов, выводя настройку звукоснимателя на совершенно новый уровень.",
+   "link": "https://www.guitarworld.com/gear/guitar-pickups/bognar-electronics-st-ultimate"
   }
  ]
 }
